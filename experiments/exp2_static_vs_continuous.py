@@ -36,7 +36,14 @@ from common import (
     windows,
 )
 
-from edgeinfer_kv.hardware import PLATFORMS, Platform
+from edgeinfer_kv.hardware import (
+    EDGE_8GB,
+    LLAMA_3_1_8B_FP16,
+    LLAMA_3_2_3B_INT8,
+    PLATFORMS,
+    Platform,
+    StepWork,
+)
 from edgeinfer_kv.scheduler import ContinuousBatcher, Scheduler, StaticBatcher
 from edgeinfer_kv.simulator import simulate
 from edgeinfer_kv.traces import Trace
@@ -55,20 +62,29 @@ RATES = {
 OFFLINE = math.inf
 COMPUTE_EFFICIENCIES = (0.25, 0.5, 0.75)
 MEMORY_EFFICIENCIES = (0.6, 0.8, 0.95)
+RESERVATIONS = (2048, 4096, 8192)
+
+# INT4 generation rates (tokens/s, MLC runtime) published by NVIDIA for the Jetson Orin Nano 8GB
+# before and after its "Super" update, with the published memory bandwidth of each (bytes/s).
+PUBLISHED_DECODE = {
+    "orin_nano": (68e9, {"llama_3b": 27.7, "llama_8b": 14.0}),
+    "orin_nano_super": (102e9, {"llama_3b": 43.07, "llama_8b": 19.14}),
+}
 
 
 class Job(NamedTuple):
     platform: Platform
-    policy: str
+    policy: str  # "static", "unpadded", "paged", "reserved" or "reserved:<output tokens>"
     trace: Trace
     max_output: int
 
 
 def make_scheduler(job: Job) -> Scheduler:
     blocks = job.platform.num_blocks(BLOCK_SIZE)
-    if job.policy == "static":
-        return StaticBatcher(blocks * BLOCK_SIZE, MAX_BATCH)
-    reserve = job.max_output if job.policy == "reserved" else None
+    if job.policy in ("static", "unpadded"):
+        return StaticBatcher(blocks * BLOCK_SIZE, MAX_BATCH, padded=job.policy == "static")
+    policy, _, size = job.policy.partition(":")
+    reserve = int(size or job.max_output) if policy == "reserved" else None
     return ContinuousBatcher(
         blocks, BLOCK_SIZE, MAX_BATCH, MAX_PREFILL_TOKENS, WATERMARK, reserve_output=reserve
     )
@@ -186,6 +202,92 @@ def sensitivity() -> dict[str, Any]:
     return ratios
 
 
+def baseline_dependence() -> dict[str, Any]:
+    """How the offline gain, and its split, depend on the choice of baseline."""
+    reserved = ("reserved", *(f"reserved:{size}" for size in RESERVATIONS))
+    policies = ("static", "unpadded", "paged", *reserved)
+    keys = [(p, w) for p in PLATFORMS for w in WORKLOADS]
+    grid = run_grid([(PLATFORMS[p], w, policy, OFFLINE) for p, w in keys for policy in policies])
+    report: dict[str, Any] = {}
+    for i, (p, w) in enumerate(keys):
+        cells = grid[i * len(policies) : (i + 1) * len(policies)]
+        rate = {k: column(c, "throughput_tok_s") for k, c in zip(policies, cells, strict=True)}
+        report.setdefault(p, {})[w] = {
+            "unpadded_over_static": paired_ratio(rate["unpadded"], rate["static"]),
+            "paged_over_unpadded": paired_ratio(rate["paged"], rate["unpadded"]),
+            "reservation": {
+                policy.partition(":")[2] or "trace_max": {
+                    "reserved_over_static": paired_ratio(rate[policy], rate["static"]),
+                    "paged_over_reserved": paired_ratio(rate["paged"], rate[policy]),
+                }
+                for policy in reserved
+            },
+        }
+    return report
+
+
+def published_check() -> dict[str, Any]:
+    """Compare modeled decoding with published INT4 rates.
+
+    The efficiency factors are the defaults and are not adjusted. The source does not state batch
+    size or context length. One sequence is assumed and its KV reads are left out, which makes
+    the modeled rate slightly higher.
+    """
+    models = {
+        "llama_3b": replace(LLAMA_3_2_3B_INT8, weight_bytes_per_param=0.5),
+        "llama_8b": replace(LLAMA_3_1_8B_FP16, weight_bytes_per_param=0.5),
+    }
+    work = StepWork()
+    work.add(cached=0, new=1)
+    report: dict[str, Any] = {}
+    for device, (bandwidth, published) in PUBLISHED_DECODE.items():
+        hardware = replace(EDGE_8GB, bandwidth=bandwidth)
+        for name, measured in published.items():
+            modeled = 1 / Platform(hardware, models[name]).step_time(work)
+            report.setdefault(device, {})[name] = {
+                "published_tok_s": measured,
+                "modeled_tok_s": modeled,
+                "relative_error": modeled / measured - 1,
+            }
+    errors = [entry["relative_error"] for d in report.values() for entry in d.values()]
+    report["max_abs_relative_error"] = max(abs(e) for e in errors)
+    return report
+
+
+def plot_reservation(results: dict[str, Any], directory: Path) -> None:
+    figure, axes = subplots(2, 7.0, 2.5, share_y=True)
+    panels = (
+        ("reserved_over_static", "(a) Reserved over static"),
+        ("paged_over_reserved", "(b) Paged over reserved"),
+    )
+    colors = {"edge": VERMILLION, "l4": BLUE}
+    markers = {"code": ("s", "--"), "conv": ("o", "-")}
+    for ax, (ratio, title) in zip(axes, panels, strict=True):
+        for p in PLATFORMS:
+            for w in WORKLOADS:
+                entry = results["baselines"][p][w]["reservation"]
+                sizes = [results["config"]["max_output"][w], *RESERVATIONS]
+                keys = ["trace_max", *map(str, RESERVATIONS)]
+                marker, line = markers[w]
+                ax.plot(
+                    sizes,
+                    [entry[k][ratio]["mean"] for k in keys],
+                    color=colors[p],
+                    marker=marker,
+                    linestyle=line,
+                    label=f"{PLATFORMS[p].hardware.name}, {WORKLOAD_LABELS[w]}",
+                )
+        ax.set_xscale("log", base=2)
+        ax.set_xticks([1024, *RESERVATIONS], ["1024", *map(str, RESERVATIONS)])
+        ax.set_ylim(0, 5)
+        ax.set_xlabel("Output tokens reserved per request")
+        ax.set_title(title)
+    axes[0].set_ylabel("Offline throughput ratio")
+    handles, labels = axes[0].get_legend_handles_labels()
+    figure.legend(handles, labels, loc="outside upper center", ncols=4)
+    save_figure(figure, "fig5_reservation", directory)
+
+
 def plot_load(results: dict[str, Any], directory: Path) -> None:
     figure, axes = subplots(4, 7.2, 2.15, share_y=True)
     panels = [(p, w) for p in PLATFORMS for w in WORKLOADS]
@@ -264,15 +366,22 @@ def run(results_dir: Path = RESULTS_DIR, figures_dir: Path = FIGURES_DIR) -> Non
             "max_prefill_tokens": MAX_PREFILL_TOKENS,
             "watermark": WATERMARK,
             "rates_req_s": RATES,
+            "compute_efficiencies": COMPUTE_EFFICIENCIES,
+            "memory_efficiencies": MEMORY_EFFICIENCIES,
+            "reservations": RESERVATIONS,
+            "max_output": {w: int(np.max(official_trace(w).outputs)) for w in WORKLOADS},
             "platforms": platform_config(),
         },
         "provenance": provenance(),
         **main_grid(),
         "sensitivity": sensitivity(),
+        "baselines": baseline_dependence(),
+        "published_check": published_check(),
     }
     saved = save_json("exp2", results, results_dir)
     plot_load(saved, figures_dir)
     plot_offline(saved, figures_dir)
+    plot_reservation(saved, figures_dir)
 
 
 if __name__ == "__main__":

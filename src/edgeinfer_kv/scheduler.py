@@ -67,12 +67,17 @@ class StaticBatcher:
 
     A batch forms from the head of the queue when the device is idle and holds its memory
     until its longest member finishes. Reservations use the true output lengths, which a
-    deployed system would not know, so this baseline is stronger than a practical one.
+    deployed system would not know.
+
+    With `padded` (the usual rectangular batch) every member costs as much as the longest prompt
+    and is computed until the batch ends. Without it, only real tokens of unfinished members are
+    charged. Batch formation and memory use are the same in both cases.
     """
 
-    def __init__(self, capacity_tokens: int, max_batch: int) -> None:
+    def __init__(self, capacity_tokens: int, max_batch: int, padded: bool = True) -> None:
         self.capacity_tokens = capacity_tokens
         self.max_batch = max_batch
+        self.padded = padded
         self.waiting: deque[Request] = deque()
         self.batch: list[Request] = []
         self.padded_prompt = 0
@@ -108,7 +113,13 @@ class StaticBatcher:
         if not self.batch:
             self._form_batch()
         work = StepWork()
-        if self.steps_done == 0:
+        if not self.padded:
+            for request in self.batch:
+                if request.generated == 0:
+                    work.add(cached=0, new=request.prompt)
+                elif not request.done:
+                    work.add(cached=request.prompt + request.generated - 1, new=1)
+        elif self.steps_done == 0:
             work.add(cached=0, new=self.padded_prompt, count=len(self.batch))
         else:
             cached = self.padded_prompt + self.steps_done - 1

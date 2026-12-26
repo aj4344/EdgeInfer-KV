@@ -7,30 +7,33 @@
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage{url}
-\usepackage[hidelinks,pdfauthor={Abhijeet Joshi},pdftitle={EdgeInfer-KV: Separating Scheduling from Paging in LLM Serving on Memory-Limited Accelerators}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Abhijeet Joshi},pdftitle={EdgeInfer-KV: Paged KV-Cache Memory and Continuous Batching on Small Accelerators}]{hyperref}
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \input{generated/macros.tex}
 \newtheorem{proposition}{Proposition}
 
+\raggedbottom
 \begin{document}
 
-\title{EdgeInfer-KV: Separating Scheduling from Paging in LLM Serving on Memory-Limited Accelerators}
+\title{EdgeInfer-KV: Paged KV-Cache Memory and Continuous Batching on Small Accelerators}
 \author{Abhijeet Joshi}
 \maketitle
 
 \begin{abstract}
-Continuous batching and paged KV-cache memory are usually deployed together, which hides how much
-each contributes. We implement both, along with copy-on-write prefix sharing, and replay
-Microsoft Azure inference traces on two device profiles with little spare memory, an edge
-module and a low-power data-center card. All systems logic executes on a CPU, while GPU step
-durations come from an analytical Roofline model and are not measurements. Paged attention
-matches contiguous attention to within \ErrorSingle{} in single precision. With all requests available
-at the start, continuous batching with paging raises throughput over static batching by a factor
-of \GainStaticEdgeCode{} to \GainStaticLfourConv. Scheduling alone accounts for
-\GainSchedEdgeCode{} to \GainSchedLfourConv{} of this and paging for a further
-\GainPagingEdgeCode{} to \GainPagingLfourConv. The cost is a higher time per output token, by a
-factor of up to \TpotRatioEdgeCode{} when prompts dominate the work.
+Continuous batching and paged KV-cache memory are usually deployed together, which hides what
+each contributes. We implement both, along with copy-on-write prefix sharing, and replay Microsoft
+Azure inference traces on two device profiles with little spare memory. All systems logic executes
+on a CPU, while GPU step durations come from an analytical Roofline model and are not
+measurements. With all requests available at the start, continuous batching with paging raises
+throughput over padded static batching by a factor of \GainStaticEdgeCode{} to
+\GainStaticLfourConv. How this gain divides depends on the contiguous allocator used for
+comparison. On conversational traffic with the larger profile, paging contributes a factor of
+\GainPagingLfourConv{} if slots are sized to the longest output in the trace, and
+\LargePagingLfourConv{} if they are sized for \ReserveLargest{} output tokens. Part of the gain is
+avoided padding: if static batching is charged only for real tokens, the range falls to
+\GainUnpaddedEdgeCode{} to \GainUnpaddedLfourConv. The cost of continuous batching is a higher time
+per output token, by a factor of up to \TpotRatioEdgeCode{} when prompts dominate the work.
 \end{abstract}
 
 \section{Introduction}
@@ -42,11 +45,11 @@ batching~\cite{orca} admits and retires sequences at every iteration instead of 
 whole batch. PagedAttention~\cite{vllm} stores the cache in fixed-size blocks reached through a
 block table, so memory is claimed as tokens are produced.
 
-Published comparisons often change both at once. This study separates them with a control that
-schedules at every iteration but reserves contiguous memory for the longest possible output. We
-ask three questions. Does attention over scattered blocks reproduce contiguous attention? How do
-scheduling and paging divide the throughput gain on real request lengths? What does sharing a
-system prompt save, in memory and in time?
+To separate them, this study adds a control that schedules at every iteration but reserves
+contiguous memory for a fixed maximum output. We ask three questions. Does attention over
+scattered blocks reproduce contiguous attention? How does the throughput gain divide between
+scheduling and paging, and how much does that depend on the baseline? What does sharing a system
+prompt save, in memory and in time?
 
 \section{Design}
 
@@ -89,9 +92,12 @@ KV head~\cite{gqa} read the same blocks.
 \subsection{Schedulers}
 
 \emph{Static batching} takes requests from the queue when the device is idle, pads prompts to the
-longest, and holds memory until the last member finishes. It is given the true output lengths,
-which favors it. \emph{Continuous, reserved} admits a request whenever its prompt plus the largest
-output of the trace can be set aside. \emph{Continuous, paged} admits a request when blocks for
+longest, and holds memory until the last member finishes. Batches are sized with the true output
+lengths, which a real server would not know. As in a rectangular batch, padding and finished
+members are computed until the batch ends. \emph{Static, unpadded} forms the same batches but is
+charged only for real tokens of unfinished members. \emph{Continuous, reserved} admits a request
+whenever its prompt plus a fixed number of output tokens can be set aside. That number is the
+largest output in the trace unless stated otherwise. \emph{Continuous, paged} admits a request when blocks for
 its prompt are free. If a running sequence cannot grow, the most recently admitted one is
 preempted and recomputed later. All policies serve requests in arrival order with at most
 \MaxBatch{} sequences and use blocks of \BlockSize{} tokens where blocks apply.
@@ -145,7 +151,7 @@ We report time to first token (TTFT), time per output token (TPOT), normalized l
 (end-to-end latency per output token) and output throughput. Ratios are geometric means of
 per-window ratios with 95\% $t$ intervals on the log scale. As a consistency check, the event loop
 integrates the number of requests in the system and compares it with the sum of sojourn
-times~\cite{little}. Across \Simulations{} simulations the largest relative difference is
+times~\cite{little}. Across the \Simulations{} simulations of the rate sweep, the largest relative difference is
 \LittleError. This validates the accounting of the simulator, not the step-time model.
 
 \section{Results}
@@ -154,7 +160,7 @@ times~\cite{little}. Across \Simulations{} simulations the largest relative diff
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{../figures/fig1_paged_memory.pdf}
+\includegraphics[width=0.74\textwidth]{../figures/fig1_paged_memory.pdf}
 \caption{(a) Internal fragmentation of the full traces against block size, with the estimate that
 assumes uniform remainders. (b) Largest absolute error of paged attention.}
 \label{fig:memory}
@@ -170,21 +176,31 @@ Conversation. At the largest block size tested it reaches \WasteLargeCode\% and 
 Reserving the largest output of each trace (\MaxOutputCode{} and \MaxOutputConv{} tokens) would
 waste \ReservedWasteCode\% and \ReservedWasteConv\%.
 
-\subsection{Scheduling and paging}
+\subsection{Throughput}
 
 \begin{table*}[t]
 \centering
 \caption{Offline throughput in output tokens per modeled second, and ratios with 95\% confidence
-intervals. Reserved over static isolates scheduling, and paged over reserved isolates paging.}
+intervals. Reserved slots are sized to the largest output in each trace.}
 \label{tab:offline}
-\begin{tabular}{llrrrlll}
+\begin{tabular}{llrrrll}
 \toprule
-Platform & Trace & Static & Reserved & Paged & Reserved / static & Paged / reserved & Paged / static \\
+ & & \multicolumn{3}{c}{Tokens per modeled second} & \multicolumn{2}{c}{Throughput ratio} \\
+Platform & Trace & Static & Reserved & Paged & Paged / static & Paged / static unpadded \\
 \midrule
 \OfflineRows
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/fig5_reservation.pdf}
+\caption{Division of the offline gain over static batching. The product of (a) and (b) is the total
+gain, which does not depend on the reservation. The leftmost point of each line reserves the
+largest output in the trace.}
+\label{fig:reservation}
+\end{figure*}
 
 \begin{figure*}[t]
 \centering
@@ -194,17 +210,28 @@ two continuous policies overlap until memory becomes scarce.}
 \label{fig:latency}
 \end{figure*}
 
-Table~\ref{tab:offline} divides the offline gain. Scheduling contributes most of it on every
-platform and trace. Static batching keeps slots for padding and for finished sequences, and one
-long output delays the whole batch. Paging adds a factor of \GainPagingLfourConv{} on Conversation
-with the L4 profile, but only \GainPagingEdgeCode{} and \GainPagingLfourCode{} on Code. Outputs in
-Code are short, so its load is mostly prefill. Prefill is limited by compute, and holding more
-sequences in memory does not make it faster.
+Table~\ref{tab:offline} gives the offline results. Paged continuous batching has the highest
+throughput on every platform and trace. Part of its advantage over static batching is avoided
+padding. Removing the cost of padding and finished members alone speeds up static batching by a
+factor of \PaddingLfourConv{} to \PaddingEdgeCode. Against this unpadded version the gain is
+smaller but remains above one everywhere.
 
-Fig.~\ref{fig:latency} shows the same division online. At low rates paging changes nothing because
-memory is not scarce. The two continuous policies separate only near saturation. Static batching
-saturates at much lower rates. Its latency beyond that point grows with the length of the window
-and should be read as a sign of overload, not as a steady-state value.
+Fig.~\ref{fig:reservation} divides the total between scheduling and paging, and shows that the
+division is not a fixed property of the two techniques. On Conversation with the L4 profile,
+reserving the largest output in the trace attributes a factor of \GainSchedLfourConv{} to
+scheduling and \GainPagingLfourConv{} to paging. Reserving \ReserveLargest{} output tokens
+attributes \LargeSchedLfourConv{} and \LargePagingLfourConv. A server that cannot bound its outputs
+tightly is closer to the second case.
+
+Code behaves differently. Its outputs are short, so its load is mostly prefill, which is limited
+by compute. Holding more sequences in memory therefore helps less, and paging contributes at
+most \LargePagingLfourCode{} even with the largest reservation.
+
+Fig.~\ref{fig:latency} shows latency under load, with reservations sized to the trace. At low
+rates paging changes nothing because memory is not scarce. The two continuous policies separate
+only near saturation. Static batching saturates at much lower rates. Its latency beyond that point
+grows with the length of the window and should be read as a sign of overload, not as a steady-state
+value.
 
 \begin{table}[t]
 \centering
@@ -224,7 +251,7 @@ Platform & Trace & Rate & S & P & S & P \\
 \subsection{The cost in time per token}
 
 Continuous batching does not improve every metric. Table~\ref{tab:light} compares the policies at
-the lowest rate. TTFT falls in all cases, yet TPOT on Code rises several times. Each admitted
+the lowest rate. TTFT falls in all cases, yet TPOT on Code rises. Each admitted
 prompt is prefilled in a single iteration that stalls all running sequences, whereas a static
 batch is never interrupted. Offline, the TPOT ratio of paged to static is \TpotRatioEdgeCode{} and
 \TpotRatioLfourCode{} on Code and \TpotRatioEdgeConv{} and \TpotRatioLfourConv{} on Conversation,
@@ -233,31 +260,25 @@ this effect and is not modeled here.
 
 \subsection{Copy-on-write prefix sharing}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Sharing a system prompt. Blocks saved and copies are for \PrefixSequences{} concurrent sequences.
-Throughput ratios compare sharing with private copies, offline.}
+\caption{Sharing a system prompt. Blocks saved are for \PrefixSequences{} concurrent sequences.
+Throughput ratios compare sharing with private copies, offline. TTFT is in modeled seconds at
+\PrefixRateEdge{} requests per second (Edge-8GB) and \PrefixRateLfour{} (L4-24GB).}
 \label{tab:prefix}
-\begin{tabular}{rrrrr}
+\begin{tabular}{rrrrrrrr}
 \toprule
-Prompt & Blocks & & \multicolumn{2}{c}{Throughput ratio} \\
-tokens & saved (\%) & Copies & Edge-8GB & L4-24GB \\
+ & & \multicolumn{3}{c}{Edge-8GB} & \multicolumn{3}{c}{L4-24GB} \\
+Prompt & Blocks & Throughput & TTFT & TTFT & Throughput & TTFT & TTFT \\
+tokens & saved (\%) & ratio & private & shared & ratio & private & shared \\
 \midrule
 \PrefixRows
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{../figures/fig4_prefix_sharing.pdf}
-\caption{(a) Physical blocks with and without sharing. (b) Offline throughput ratio with 95\%
-confidence intervals.}
-\label{fig:prefix}
-\end{figure*}
+\end{table*}
 
 The traces contain token counts but no text, so a synthetic system prompt is added to every
-Conversation request. Table~\ref{tab:prefix} and Fig.~\ref{fig:prefix} show the effect. The live
+Conversation request. Table~\ref{tab:prefix} shows the effect. The live
 allocator agrees with Proposition~\ref{prop:sharing} at every point. With \PrefixSequences{}
 concurrent sequences, sharing a \PrefixExample-token prompt saves \PrefixMemorySaving\% of blocks.
 That prompt ends inside a block, so \PrefixUnaligned{} copies are made, one per sequence. The
@@ -266,30 +287,29 @@ longest prompt ends on a block boundary and causes \PrefixAligned{} copies. At t
 that this experiment does not separate: more sequences fit in memory, and shared tokens are
 prefilled only once.
 
+Sharing also shortens TTFT at the fixed arrival rates of Table~\ref{tab:prefix}. The largest
+reductions need care: with long private prompts the device is overloaded and its queue keeps
+growing, so those values reflect saturation. Sharing moves the load back below capacity.
+
 \subsection{Sensitivity to the step-time assumptions}
 \label{sec:sensitivity}
 
-\begin{table}[t]
-\centering
-\caption{Offline ratio of paged to static throughput over a grid of compute and memory
-efficiencies.}
-\label{tab:sensitivity}
-\begin{tabular}{llrr}
-\toprule
-Platform & Trace & Minimum & Maximum \\
-\midrule
-\SensitivityRows
-\bottomrule
-\end{tabular}
-\end{table}
+The efficiency factors in~\eqref{eq:step} were chosen, not fitted. The offline
+comparison was repeated for all combinations of three values of each. Over all platforms and
+traces the ratio of paged to static throughput then lies between \SensitivityMin{} and
+\SensitivityMax. Its size changes, but its direction and the ranking of the workloads on each
+platform do not.
 
-The efficiency factors in~\eqref{eq:step} are not calibrated. Table~\ref{tab:sensitivity} repeats
-the offline comparison for all combinations of three values of each. The size of the gain changes
-but its direction and the ranking of the workloads on each platform do not.
+One external check is possible. NVIDIA publishes generation rates for INT4 versions of
+both models on the Jetson Orin Nano before and after its Super update~\cite{jetsonbench}. With
+unchanged factors the model predicts rates that are \PublishedErrorMin\% to
+\PublishedErrorMax\% higher than the published ones, assuming one sequence and a short context,
+which the source does not state. This supports the bandwidth term for decoding
+on one platform. Prefill, batched execution and the L4 profile remain unchecked.
 
 \section{Limitations}
 
-Step times omit kernel launch costs, cache effects, thermal limits and the cost of following block
+Apart from the check above, step times are not validated against hardware. They omit kernel launch costs, cache effects, thermal limits and the cost of following block
 tables. The windows come from about one hour of traffic, so the intervals describe variation
 within that hour. Preempted sequences are recomputed, and swapping is not modeled. Prefix sharing
 assumes one prompt known in advance, without the discovery and eviction that systems such as
@@ -297,11 +317,13 @@ SGLang~\cite{sglang} provide. Each platform runs one model at one precision.
 
 \section{Conclusion}
 
-On these traces and under this model, iteration-level scheduling explains most of the advantage of
-modern serving systems over static batching. Paging matters when outputs are long and memory is
-the limit, and contributes little when prompts dominate. Copy-on-write sharing extends the same
-block table to common prefixes at a cost of at most one block copy per sequence. Code, data
-provenance and a script that checks every number in this report accompany the paper.
+On these traces and under this model, continuous batching with paged memory gives the highest
+throughput in every configuration tested. The share due to paging cannot be stated without
+naming the alternative. It is small when prompts dominate or when contiguous slots can be sized
+closely to real outputs, and larger than the share of scheduling when outputs are long and slots
+must be sized generously. Copy-on-write sharing extends the same block table to common prefixes at
+a cost of at most one block copy per sequence. The price is a longer time per output token when
+prompts are prefilled in one piece.
 
 \begin{thebibliography}{99}
 \bibitem{orca} G.-I. Yu, J. S. Jeong, G.-W. Kim, S. Kim, and B.-G. Chun, ``Orca: A distributed
@@ -316,6 +338,7 @@ from multi-head checkpoints,'' in \emph{Proc. EMNLP}, 2023.
 performance model for multicore architectures,'' \emph{Commun. ACM}, vol. 52, no. 4, 2009.
 \bibitem{jetson} NVIDIA, ``Jetson Orin Nano Super developer kit,'' product page and developer
 blog, 2024.
+\bibitem{jetsonbench} NVIDIA, ``NVIDIA JetPack 6.2 Brings Super Mode to NVIDIA Jetson Orin Nano and Jetson Orin NX Modules,'' NVIDIA Technical Blog.
 \bibitem{lfour} NVIDIA, ``NVIDIA L4 Tensor Core GPU,'' product page, 2023.
 \bibitem{llama} A. Grattafiori \emph{et al.}, ``The Llama 3 herd of models,''
 \emph{arXiv:2407.21783}, 2024.

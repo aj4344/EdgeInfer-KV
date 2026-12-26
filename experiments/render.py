@@ -40,6 +40,13 @@ SCALARS = {
     "OverheadMs": "<exp2/config/platforms/l4/overhead_ms|.0f>",
     "Simulations": "<exp2/littles_law/simulations|d>",
     "LittleError": "<exp2/littles_law/max_rel_error|.0e>",
+    "ReserveLargest": "<exp2/config/reservations/2|,>",
+    "PublishedErrorMin": "<exp2/published_check/orin_nano/llama_8b/relative_error|.1f%>",
+    "PublishedErrorMax": "<exp2/published_check/max_abs_relative_error|.1f%>",
+    "SensitivityMin": "<exp2/sensitivity/edge/code/min|.2f>",
+    "SensitivityMax": "<exp2/sensitivity/l4/conv/max|.2f>",
+    "PrefixRateEdge": "<exp3/config/rates_req_s/edge|>",
+    "PrefixRateLfour": "<exp3/config/rates_req_s/l4|>",
     "PrefixExample": "<exp3/config/prefix_tokens/2|,>",
     "PrefixSequences": "<exp3/config/concurrency/6|d>",
     "PrefixMemorySaving": "<exp3/memory/1000/64/saving_fraction|.0f%>",
@@ -62,22 +69,30 @@ def scalar_templates() -> dict[str, str]:
         gain = f"exp3/latency/{p}/2000/offline/shared_over_unshared/throughput_tok_s/mean"
         templates[f"PrefixGain{cell(p, '')}"] = f"<{gain}|.2f>"
     comparisons = {
-        "GainStatic": ("paged_over_static", (("edge", "code"), ("l4", "conv"))),
-        "GainSched": ("reserved_over_static", (("edge", "code"), ("l4", "conv"))),
-        "GainPaging": ("paged_over_reserved", (("edge", "code"), ("l4", "code"), ("l4", "conv"))),
+        "GainStaticEdgeCode": "edge/code/offline/paged_over_static",
+        "GainStaticLfourConv": "l4/conv/offline/paged_over_static",
+        "GainPagingLfourConv": "l4/conv/offline/paged_over_reserved",
+        "GainSchedLfourConv": "l4/conv/offline/reserved_over_static",
     }
-    for name, (ratio, cells) in comparisons.items():
-        for p, w in cells:
-            path = f"exp2/comparison/{p}/{w}/offline/{ratio}/throughput_tok_s/mean"
-            templates[f"{name}{cell(p, w)}"] = f"<{path}|.2f>"
+    for name, path in comparisons.items():
+        templates[name] = f"<exp2/comparison/{path}/throughput_tok_s/mean|.2f>"
+    baselines = {
+        "PaddingEdgeCode": "edge/code/unpadded_over_static",
+        "PaddingLfourConv": "l4/conv/unpadded_over_static",
+        "GainUnpaddedEdgeCode": "edge/code/paged_over_unpadded",
+        "GainUnpaddedLfourConv": "l4/conv/paged_over_unpadded",
+        "LargePagingLfourConv": "l4/conv/reservation/8192/paged_over_reserved",
+        "LargePagingLfourCode": "l4/code/reservation/8192/paged_over_reserved",
+        "LargeSchedLfourConv": "l4/conv/reservation/8192/reserved_over_static",
+    }
+    for name, path in baselines.items():
+        templates[name] = f"<exp2/baselines/{path}/mean|.2f>"
     return templates
 
 
 def rows(results: dict[str, Any]) -> dict[str, list[str]]:
     """Table bodies. Each entry is one row template with columns separated by &."""
-    tables: dict[str, list[str]] = {
-        name: [] for name in ("Platform", "Offline", "Light", "Sensitivity")
-    }
+    tables: dict[str, list[str]] = {name: [] for name in ("Platform", "Offline", "Light")}
     fields = (
         ("Memory (GiB)", "memory_gib|.0f"),
         ("Reserved (GiB)", "reserved_gib|.1f"),
@@ -101,8 +116,10 @@ def rows(results: dict[str, Any]) -> dict[str, list[str]]:
                 f"<{sweep}/offline/{policy}/throughput_tok_s/mean|.1f>"
                 for policy in ("static", "reserved", "paged")
             ]
-            for name in ("reserved_over_static", "paged_over_reserved", "paged_over_static"):
-                path = f"{ratio}/{name}/throughput_tok_s"
+            for path in (
+                f"{ratio}/paged_over_static/throughput_tok_s",
+                f"exp2/baselines/{p}/{w}/paged_over_unpadded",
+            ):
                 offline.append(f"<{path}/mean|.2f> [<{path}/lo|.2f>, <{path}/hi|.2f>]")
             tables["Offline"].append(" & ".join([head, *offline]))
             lowest = lookup(results, f"exp2/comparison/{p}/{w}/lowest/rate")
@@ -111,22 +128,21 @@ def rows(results: dict[str, Any]) -> dict[str, list[str]]:
             for metric, spec in (("ttft_mean_s", ".2f"), ("tpot_mean_s", ".3f")):
                 light += [f"<{rate}/{q}/{metric}/mean|{spec}>" for q in ("static", "paged")]
             tables["Light"].append(" & ".join([head, *light]))
-            grid = [f"<exp2/sensitivity/{p}/{w}/{end}|.2f>" for end in ("min", "max")]
-            tables["Sensitivity"].append(" & ".join([head, *grid]))
-    tables["Prefix"] = [
-        " & ".join(
-            [
-                f"<exp3/config/prefix_tokens/{i}|,>",
-                f"<exp3/memory/{s}/64/saving_fraction|.1f%>",
-                f"<exp3/memory/{s}/64/cow_copies|d>",
-                *(
-                    f"<exp3/latency/{p}/{s}/offline/shared_over_unshared/throughput_tok_s/mean|.2f>"
-                    for p in PLATFORMS
-                ),
+    tables["Prefix"] = []
+    for i, prefix in enumerate(results["exp3"]["config"]["prefix_tokens"]):
+        row = [
+            f"<exp3/config/prefix_tokens/{i}|,>",
+            f"<exp3/memory/{prefix}/64/saving_fraction|.1f%>",
+        ]
+        for p in PLATFORMS:
+            cell_path = f"exp3/latency/{p}/{prefix}"
+            gain = f"{cell_path}/offline/shared_over_unshared/throughput_tok_s/mean"
+            row.append(f"<{gain}|.2f>")
+            row += [
+                f"<{cell_path}/online/{layout}/ttft_mean_s/mean|.2f>"
+                for layout in ("unshared", "shared")
             ]
-        )
-        for i, s in enumerate(results["exp3"]["config"]["prefix_tokens"])
-    ]
+        tables["Prefix"].append(" & ".join(row))
     return tables
 
 

@@ -13,7 +13,7 @@ from edgeinfer_kv.traces import Trace, load_csv, load_trace, synthetic_trace, tr
 
 PLATFORM = PLATFORMS["l4"]
 BLOCKS = PLATFORM.num_blocks(16)
-POLICIES = ("static", "reserved", "paged", "shared")
+POLICIES = ("static", "unpadded", "reserved", "paged", "shared")
 PREFIX = 100
 
 
@@ -24,8 +24,8 @@ def continuous(
 
 
 def make(policy: str) -> Scheduler:
-    if policy == "static":
-        return StaticBatcher(BLOCKS * 16, 32)
+    if policy in ("static", "unpadded"):
+        return StaticBatcher(BLOCKS * 16, 32, padded=policy == "static")
     if policy == "reserved":
         return continuous(reserve=1000)
     return continuous(prefix=PREFIX if policy == "shared" else 0)
@@ -95,6 +95,22 @@ def test_static_batch_holds_slots_until_the_longest_member_finishes() -> None:
         scheduler.commit(float(step + 1))
     assert scheduler.batch == []
     assert [r.rid for r in scheduler.waiting] == [2]
+
+
+def test_unpadded_static_charges_only_real_tokens() -> None:
+    """One request of 10+1 tokens batched with one of 4+3: padding costs 6 prompt tokens."""
+    work = {}
+    for padded in (True, False):
+        scheduler = StaticBatcher(1000, 2, padded)
+        scheduler.submit(Request(0, 0.0, 10, 1))
+        scheduler.submit(Request(1, 0.0, 4, 3))
+        steps = []
+        while scheduler.has_work():
+            steps.append(scheduler.plan().new_tokens)
+            scheduler.commit(float(len(steps)))
+        work[padded] = steps
+    assert work[True] == [20, 2, 2]
+    assert work[False] == [14, 1, 1]
 
 
 def test_preemption_recomputes_and_completes() -> None:

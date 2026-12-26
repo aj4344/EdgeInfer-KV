@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import platform as platform_module
 import re
 from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import ProcessPoolExecutor
@@ -13,6 +14,7 @@ from typing import Any, TypeVar
 
 import matplotlib
 import numpy as np
+import scipy
 from scipy import stats
 
 from edgeinfer_kv.hardware import PLATFORMS
@@ -57,6 +59,17 @@ def windows(trace: Trace, rate: float) -> list[Trace]:
     """Evenly spaced disjoint windows, rescaled to `rate` (infinite: all arrive at once)."""
     stride = len(trace) // WINDOWS
     return [trace.window(i * stride, WINDOW_REQUESTS, rate) for i in range(WINDOWS)]
+
+
+def environment() -> dict[str, str]:
+    """Software versions that can change floating-point rounding or figure encoding."""
+    return {
+        "python": platform_module.python_version(),
+        "machine": platform_module.machine(),
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+        "matplotlib": matplotlib.__version__,
+    }
 
 
 def provenance() -> dict[str, Any]:

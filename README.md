@@ -4,12 +4,11 @@ Paged virtual memory for the KV cache of large language models, with copy-on-wri
 sharing and continuous batching, studied on memory-limited accelerators using production traces
 from Microsoft Azure.
 
-A language model server keeps the keys and values of every active sequence in GPU memory. Output
-lengths are unknown in advance, so contiguous allocation has to reserve space for the worst case.
+Output lengths are unknown in advance, so a contiguous KV cache must reserve for the worst case.
 Paged allocation maps each sequence through a block table to fixed-size physical blocks, as an
 operating system maps pages. This repository implements that mechanism, checks that attention over
-scattered blocks matches attention over contiguous memory, and separates the benefit of scheduling
-from that of paging.
+scattered blocks matches attention over contiguous memory, and studies how much throughput comes
+from scheduling, from paging, and from the choice of baseline.
 
 ## What runs and what is modeled
 
@@ -17,6 +16,10 @@ The allocator, the schedulers, the trace replay and the attention kernels are Py
 that executes on a CPU. **GPU step durations are not measured.** They are computed with a Roofline
 model from published memory bandwidth and compute rates, together with assumed efficiency factors.
 Every latency and throughput below is therefore a simulation result in modeled seconds.
+
+One part can be compared with hardware. For INT4 decoding on the Jetson Orin Nano, the model gives rates between 0.6% and 14.5%
+above those published by NVIDIA ([details](docs/PROTOCOL.md#comparison-with-published-rates)). Prefill,
+batching and the L4 have no such check.
 
 | Platform | Device | GB/s | TFLOP/s | Model | KiB per token | KV blocks |
 |---|---|---|---|---|---|---|
@@ -42,19 +45,34 @@ With blocks of 16 tokens, internal fragmentation wastes 0.37% of KV memory on Co
 
 ### Static and continuous batching
 
-*Continuous, reserved* schedules at every iteration but reserves contiguous memory for the longest
-possible output. It separates the gain from scheduling from the gain from paging. The table gives
-output tokens per modeled second when all requests are available at the start.
+The table gives output tokens per modeled second when all requests are available at the start.
+*Reserved* schedules at every iteration but sets aside contiguous memory for the largest output in
+the trace. *Static unpadded* is an idealized static batch that pays only for real tokens, not for
+padding or finished sequences.
 
-| Platform | Trace | Static | Continuous, reserved | Continuous, paged | Reserved / static | Paged / reserved | Paged / static |
-|---|---|---|---|---|---|---|---|
-| Edge-8GB | Code | 6.4 | 15.7 | 16.3 | 2.46 [2.38, 2.54] | 1.04 [1.04, 1.05] | 2.56 [2.48, 2.64] |
-| Edge-8GB | Conversation | 35.9 | 114.9 | 131.9 | 3.26 [2.95, 3.61] | 1.14 [1.12, 1.17] | 3.73 [3.40, 4.10] |
-| L4-24GB | Code | 11.2 | 41.9 | 44.6 | 3.72 [3.62, 3.82] | 1.07 [1.05, 1.08] | 3.97 [3.87, 4.07] |
-| L4-24GB | Conversation | 52.3 | 228.6 | 292.1 | 4.48 [3.93, 5.11] | 1.27 [1.23, 1.31] | 5.70 [5.08, 6.39] |
+| Platform | Trace | Static | Continuous, reserved | Continuous, paged | Paged / static | Paged / static unpadded |
+|---|---|---|---|---|---|---|
+| Edge-8GB | Code | 6.4 | 15.7 | 16.3 | 2.56 [2.48, 2.64] | 1.31 [1.28, 1.34] |
+| Edge-8GB | Conversation | 35.9 | 114.9 | 131.9 | 3.73 [3.40, 4.10] | 2.14 [2.02, 2.26] |
+| L4-24GB | Code | 11.2 | 41.9 | 44.6 | 3.97 [3.87, 4.07] | 2.14 [2.05, 2.23] |
+| L4-24GB | Conversation | 52.3 | 228.6 | 292.1 | 5.70 [5.08, 6.39] | 3.85 [3.52, 4.21] |
 
-Most of the gain comes from scheduling. Paging adds a clear amount on Conversation, where outputs
-are long, and little on Code, where outputs are short and prefill compute is the bottleneck.
+Paged continuous batching is fastest throughout, but part of its lead over ordinary static batching
+is avoided padding. How much of the rest is due to paging depends on how many output tokens a
+contiguous allocator would have to reserve. This table gives the paged / reserved ratio:
+
+| Platform | Trace | Reserve trace maximum | 2,048 | 4,096 | 8,192 |
+|---|---|---|---|---|---|
+| Edge-8GB | Code | 1.04 | 1.04 | 1.10 | 1.25 |
+| Edge-8GB | Conversation | 1.14 | 1.36 | 1.83 | 2.74 |
+| L4-24GB | Code | 1.07 | 1.07 | 1.17 | 1.41 |
+| L4-24GB | Conversation | 1.27 | 1.64 | 2.40 | 4.07 |
+
+If slots can be sized closely to real outputs, most of the gain comes from scheduling. If they must
+be sized generously, paging becomes the larger factor on Conversation. It helps Code less, because
+outputs there are short and prefill compute is the bottleneck.
+
+![Division of the gain by reservation size](figures/fig5_reservation.png)
 
 The gain has a price in per-token latency. The next table uses the lowest arrival rate tested for
 each trace, where static batching comes closest to keeping up, although bursts still overload it.
@@ -66,42 +84,34 @@ each trace, where static batching comes closest to keeping up, although bursts s
 | L4-24GB | Code | 0.2 | 193.19 | 4.31 | 0.088 | 0.258 |
 | L4-24GB | Conversation | 0.25 | 138.93 | 0.34 | 0.085 | 0.072 |
 
-Continuous batching shortens the wait for the first token in every case. On Code it also makes the
-following tokens several times slower, because each admitted prompt is prefilled in one iteration
-that delays all running sequences. Static batching never interrupts a batch and keeps the lower
-time per token there.
+Continuous batching shortens the wait for the first token in every case. On Code it also raises the
+time per token, because each admitted prompt is prefilled in one iteration that delays all running
+sequences. A static batch is never interrupted.
 
 ![Normalized latency against arrival rate](figures/fig2_latency_vs_rate.png)
 
-![Offline throughput and KV utilization](figures/fig3_offline_throughput.png)
-
 The efficiency factors are assumptions, so the offline comparison is repeated over a grid of them.
-The ratio of paged to static throughput changes in size but not in direction:
+Across both traces the paged / static ratio then ranges over 2.32 to 4.29 (Edge-8GB) and 3.27 to 6.42 (L4-24GB).
 
-| Platform | Trace | Paged / static over the grid |
-|---|---|---|
-| Edge-8GB | Code | 2.32 to 2.91 |
-| Edge-8GB | Conversation | 3.12 to 4.29 |
-| L4-24GB | Code | 3.27 to 4.89 |
-| L4-24GB | Conversation | 4.68 to 6.42 |
-
-As a check on the simulator, Little's law holds in all 576 simulations with a relative error of 6e-14.
+As a check on the simulator, Little's law holds in all 576 simulations of the rate sweep, with a relative error of 6e-14.
 
 ### Copy-on-write prefix sharing
 
 The traces contain no text, so this experiment prepends a synthetic system prompt to every
 Conversation request. Sharing a 1,000-token prompt saves 53% of blocks at 64 concurrent sequences.
-A copy is made only if the prompt ends inside a block.
+Throughput is offline, sharing relative to private copies. TTFT is the mean in modeled seconds, from
+private to shared, at 0.30 req/s (Edge-8GB) and 0.75 req/s (L4-24GB).
 
-| Prompt tokens | Blocks saved | Copies | Throughput ratio, Edge-8GB | Throughput ratio, L4-24GB |
-|---|---|---|---|---|
-| 250 | 21.6% | 64 | 1.15 | 1.15 |
-| 500 | 36.3% | 64 | 1.29 | 1.31 |
-| 1,000 | 53.0% | 64 | 1.53 | 1.58 |
-| 2,000 | 69.3% | 0 | 1.93 | 2.04 |
+| Prompt tokens | Blocks saved | Edge-8GB throughput | Edge-8GB TTFT | L4-24GB throughput | L4-24GB TTFT |
+|---|---|---|---|---|---|
+| 250 | 21.6% | 1.15 | 1.58 to 1.23 | 1.15 | 0.57 to 0.43 |
+| 500 | 36.3% | 1.29 | 2.56 to 1.26 | 1.31 | 1.53 to 0.43 |
+| 1,000 | 53.0% | 1.53 | 19.05 to 1.34 | 1.58 | 33.96 to 0.46 |
+| 2,000 | 69.3% | 1.93 | 445.70 to 1.95 | 2.04 | 260.18 to 0.68 |
 
-The throughput ratio compares sharing with private copies, offline. It combines two effects: more
-sequences fit in memory, and the shared tokens are prefilled once instead of once per request.
+Two effects are combined: more sequences fit in memory, and shared tokens are prefilled once instead
+of once per request. The largest TTFT values come from overload: with long private prompts the queue
+keeps growing, and sharing brings the load back below capacity.
 
 ![Prefix sharing](figures/fig4_prefix_sharing.png)
 
@@ -113,35 +123,31 @@ Python 3.10 or later is required. The report also needs a LaTeX installation wit
 make install     # editable install with the test tools
 make test        # unit tests and the randomized allocator stress test
 make reproduce   # download traces, run all experiments, write results/ and figures/
-make audit       # check all reported numbers, then rerun and compare byte for byte
+make audit       # check all reported numbers, then rerun everything and compare
 make report      # build report/report.pdf
 make lint        # ruff and mypy
 ```
 
-Every number in this file and in the report is tied to `results/*.json`: `experiments/audit.py` fills
-each claim from those files, requires it to appear in the text, and rejects any number left over.
+`experiments/audit.py` ties the numbers in this file, the protocol and the report to `results/*.json`
+and rejects any that are left over. It checks numbers, not their interpretation. A rerun is
+byte-identical on the same machine and software. Elsewhere, attention rounding errors and figure
+files can differ, and the audit then compares the values instead.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `src/edgeinfer_kv/paged_allocator.py` | block tables, reference counts, copy-on-write, invariant checker |
-| `src/edgeinfer_kv/paged_attention.py` | block-wise attention and the contiguous reference |
-| `src/edgeinfer_kv/scheduler.py` | static and continuous batching, preemption, prefix sharing |
-| `src/edgeinfer_kv/simulator.py`, `traces.py` | event loop and metrics; trace loading and rescaling |
-| `src/edgeinfer_kv/hardware.py` | device and model specifications, step-time model |
+| `src/edgeinfer_kv/` | allocator, attention kernels, schedulers, simulator, traces, step-time model |
 | `experiments/` | the three experiments, report macros and the audit |
-| [`docs/THEORY.md`](docs/THEORY.md) | derivations: KV size, waste bounds, online softmax, step time |
-| [`docs/PROTOCOL.md`](docs/PROTOCOL.md) | platforms, workloads, metrics, assumptions and limitations |
+| [`docs/THEORY.md`](docs/THEORY.md), [`docs/PROTOCOL.md`](docs/PROTOCOL.md) | derivations; setup, assumptions, limitations |
 | [`report/report.pdf`](report/report.pdf) | a short paper describing the study |
 
 ## Limitations
 
-- Step times are analytical and have not been calibrated against a device.
+- Step times are analytical. Only decoding on one device was compared with published rates.
 - Under overload the static queue grows with the window length, so its latency only shows saturation.
 - Prompts are prefilled in one piece. Chunked prefill would reduce the per-token delay seen here.
-- The shared prompts in the last experiment are synthetic. The Azure traces neither confirm nor
-  rule out shared prefixes.
+- The shared prompts are synthetic. The traces neither confirm nor rule out shared prefixes.
 
 ## References
 
