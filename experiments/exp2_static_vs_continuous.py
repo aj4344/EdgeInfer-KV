@@ -229,9 +229,9 @@ def baseline_dependence() -> dict[str, Any]:
 def published_check() -> dict[str, Any]:
     """Compare modeled decoding with published INT4 rates.
 
-    The efficiency factors are the defaults and are not adjusted. The source does not state batch
-    size or context length. One sequence is assumed and its KV reads are left out, which makes
-    the modeled rate slightly higher.
+    The efficiency factors are the defaults and are not adjusted. The batch size and
+    context length behind the published rates are not known. One sequence is assumed and its KV
+    reads are left out, which makes the modeled rate slightly higher.
     """
     models = {
         "llama_3b": replace(LLAMA_3_2_3B_INT8, weight_bytes_per_param=0.5),

@@ -61,7 +61,8 @@ sequence copies its table and increments the counts. Appending to a partly fille
 than one owner first copies that block. Full blocks are never written again.
 
 \begin{proposition}
-A sequence of $n \ge 1$ tokens wastes $W = (-n) \bmod B \le B-1$ slots, independent of $n$.
+A sequence of $n \ge 1$ tokens wastes $W = (-n) \bmod B \le B-1$ slots. The bound does not
+depend on $n$.
 \end{proposition}
 
 \begin{proposition}\label{prop:sharing}
@@ -303,8 +304,8 @@ platform do not.
 One external check is possible. NVIDIA publishes generation rates for INT4 versions of
 both models on the Jetson Orin Nano before and after its Super update~\cite{jetsonbench}. With
 unchanged factors the model predicts rates that are \PublishedErrorMin\% to
-\PublishedErrorMax\% higher than the published ones, assuming one sequence and a short context,
-which the source does not state. This supports the bandwidth term for decoding
+\PublishedErrorMax\% higher than the published ones, if those were measured with one
+sequence and a short context, which is our assumption. This supports the bandwidth term for decoding
 on one platform. Prefill, batched execution and the L4 profile remain unchecked.
 
 \section{Limitations}

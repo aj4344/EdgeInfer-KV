@@ -49,8 +49,8 @@ efficiency factors had been set, and they were not changed.
 | Orin Nano Super | Llama-3.2-3B | 43.1 | 46.1 | +7.1% |
 | Orin Nano Super | Llama-3.1-8B | 19.1 | 20.8 | +8.9% |
 
-The source does not state batch size or prompt length. One sequence is assumed and its KV reads are
-left out. Decoding one sequence is limited by memory bandwidth, so this tests only that part of the
+The published rates use INT4 weights and the MLC runtime. Batch size and prompt length were not
+established, so the comparison assumes one sequence and leaves out its KV reads. Decoding one sequence is limited by memory bandwidth, so this tests only that part of the
 model. Compute-bound prefill, batching, INT8 and FP16 weights, and the L4 have no comparable check.
 
 ## Workloads
