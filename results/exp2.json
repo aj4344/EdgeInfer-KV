@@ -1,0 +1,5529 @@
+{
+ "comparison": {
+  "edge": {
+   "code": {
+    "lowest": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.107978527,
+       "lo": 0.9871751323,
+       "mean": 1.045834045
+      },
+      "throughput_tok_s": {
+       "hi": 1.000119912,
+       "lo": 0.9999556335,
+       "mean": 1.000037769
+      },
+      "tpot_mean_s": {
+       "hi": 1.633506131,
+       "lo": 1.287134233,
+       "mean": 1.450014366
+      },
+      "ttft_mean_s": {
+       "hi": 0.9802755792,
+       "lo": 0.8815101876,
+       "mean": 0.9295821156
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.2088942903,
+       "lo": 0.09200364826,
+       "mean": 0.1386327408
+      },
+      "throughput_tok_s": {
+       "hi": 1.009339004,
+       "lo": 0.9994190599,
+       "mean": 1.004366785
+      },
+      "tpot_mean_s": {
+       "hi": 5.734290572,
+       "lo": 3.543096811,
+       "mean": 4.507454563
+      },
+      "ttft_mean_s": {
+       "hi": 0.1428693379,
+       "lo": 0.06033182316,
+       "mean": 0.09284162661
+      }
+     },
+     "rate": "0.05",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.2034051637,
+       "lo": 0.08638614513,
+       "mean": 0.1325571122
+      },
+      "throughput_tok_s": {
+       "hi": 1.009225871,
+       "lo": 0.9994555945,
+       "mean": 1.004328852
+      },
+      "tpot_mean_s": {
+       "hi": 3.581695268,
+       "lo": 2.697922512,
+       "mean": 3.108558556
+      },
+      "ttft_mean_s": {
+       "hi": 0.1546992322,
+       "lo": 0.06447952122,
+       "mean": 0.09987458348
+      }
+     }
+    },
+    "middle": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.027057505,
+       "lo": 0.9498075987,
+       "mean": 0.9876775904
+      },
+      "throughput_tok_s": {
+       "hi": 1.00077656,
+       "lo": 0.9998935188,
+       "mean": 1.000334942
+      },
+      "tpot_mean_s": {
+       "hi": 1.954285805,
+       "lo": 1.728068606,
+       "mean": 1.837699634
+      },
+      "ttft_mean_s": {
+       "hi": 0.9217640261,
+       "lo": 0.8918501571,
+       "mean": 0.9066837329
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.1434083291,
+       "lo": 0.07038197402,
+       "mean": 0.100465722
+      },
+      "throughput_tok_s": {
+       "hi": 1.042683687,
+       "lo": 1.016673329,
+       "mean": 1.029596375
+      },
+      "tpot_mean_s": {
+       "hi": 8.317264959,
+       "lo": 6.400375516,
+       "mean": 7.296137266
+      },
+      "ttft_mean_s": {
+       "hi": 0.1218108106,
+       "lo": 0.05610505136,
+       "mean": 0.08266923118
+      }
+     },
+     "rate": "0.15",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.1452214183,
+       "lo": 0.07124833912,
+       "mean": 0.101719147
+      },
+      "throughput_tok_s": {
+       "hi": 1.041996397,
+       "lo": 1.016662756,
+       "mean": 1.029251635
+      },
+      "tpot_mean_s": {
+       "hi": 4.324072162,
+       "lo": 3.645390028,
+       "mean": 3.970255601
+      },
+      "ttft_mean_s": {
+       "hi": 0.1331365892,
+       "lo": 0.06244227576,
+       "mean": 0.09117758286
+      }
+     }
+    },
+    "offline": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 0.9633200891,
+       "lo": 0.9577015199,
+       "mean": 0.9605066962
+      },
+      "throughput_tok_s": {
+       "hi": 1.045728288,
+       "lo": 1.035062639,
+       "mean": 1.040381796
+      },
+      "tpot_mean_s": {
+       "hi": 2.148115633,
+       "lo": 1.951909233,
+       "mean": 2.047663727
+      },
+      "ttft_mean_s": {
+       "hi": 0.9589141859,
+       "lo": 0.953061709,
+       "mean": 0.9559834689
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.4048182031,
+       "lo": 0.3772508793,
+       "mean": 0.390791534
+      },
+      "throughput_tok_s": {
+       "hi": 2.640018011,
+       "lo": 2.482396226,
+       "mean": 2.559994286
+      },
+      "tpot_mean_s": {
+       "hi": 9.421597355,
+       "lo": 8.329958598,
+       "mean": 8.858979394
+      },
+      "ttft_mean_s": {
+       "hi": 0.401291006,
+       "lo": 0.3741285697,
+       "mean": 0.3874718443
+      }
+     },
+     "rate": "offline",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.420617705,
+       "lo": 0.3935518427,
+       "mean": 0.4068597706
+      },
+      "throughput_tok_s": {
+       "hi": 2.542599336,
+       "lo": 2.381302532,
+       "mean": 2.460629642
+      },
+      "tpot_mean_s": {
+       "hi": 4.508444484,
+       "lo": 4.151675323,
+       "mean": 4.326383907
+      },
+      "ttft_mean_s": {
+       "hi": 0.4188978395,
+       "lo": 0.3921673328,
+       "mean": 0.4053122851
+      }
+     }
+    }
+   },
+   "conv": {
+    "lowest": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      },
+      "throughput_tok_s": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      },
+      "tpot_mean_s": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      },
+      "ttft_mean_s": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.4183794798,
+       "lo": 0.26528145,
+       "mean": 0.3331490883
+      },
+      "throughput_tok_s": {
+       "hi": 1.003697859,
+       "lo": 1.000706598,
+       "mean": 1.002201113
+      },
+      "tpot_mean_s": {
+       "hi": 1.039075704,
+       "lo": 0.963390005,
+       "mean": 1.00051744
+      },
+      "ttft_mean_s": {
+       "hi": 0.09723082704,
+       "lo": 0.04768044834,
+       "mean": 0.06808824734
+      }
+     },
+     "rate": "0.1",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.4183794798,
+       "lo": 0.26528145,
+       "mean": 0.3331490883
+      },
+      "throughput_tok_s": {
+       "hi": 1.003697859,
+       "lo": 1.000706598,
+       "mean": 1.002201113
+      },
+      "tpot_mean_s": {
+       "hi": 1.039075704,
+       "lo": 0.963390005,
+       "mean": 1.00051744
+      },
+      "ttft_mean_s": {
+       "hi": 0.09723082704,
+       "lo": 0.04768044834,
+       "mean": 0.06808824734
+      }
+     }
+    },
+    "middle": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.003543929,
+       "lo": 0.9881458391,
+       "mean": 0.9958151223
+      },
+      "throughput_tok_s": {
+       "hi": 1.000038694,
+       "lo": 0.9999851588,
+       "mean": 1.000011926
+      },
+      "tpot_mean_s": {
+       "hi": 1.023018283,
+       "lo": 1.008148352,
+       "mean": 1.015556102
+      },
+      "ttft_mean_s": {
+       "hi": 0.9529937841,
+       "lo": 0.8291262579,
+       "mean": 0.88890504
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.009729354393,
+       "lo": 0.00634276605,
+       "mean": 0.007855636113
+      },
+      "throughput_tok_s": {
+       "hi": 1.914242261,
+       "lo": 1.54483938,
+       "mean": 1.719650205
+      },
+      "tpot_mean_s": {
+       "hi": 1.080263333,
+       "lo": 0.9082484936,
+       "mean": 0.9905289219
+      },
+      "ttft_mean_s": {
+       "hi": 0.001288651405,
+       "lo": 0.0009151286935,
+       "mean": 0.001085947456
+      }
+     },
+     "rate": "0.3",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.009785035175,
+       "lo": 0.006359791683,
+       "mean": 0.007888649144
+      },
+      "throughput_tok_s": {
+       "hi": 1.914219103,
+       "lo": 1.544821222,
+       "mean": 1.719629697
+      },
+      "tpot_mean_s": {
+       "hi": 1.056602436,
+       "lo": 0.9003572672,
+       "mean": 0.9753561819
+      },
+      "ttft_mean_s": {
+       "hi": 0.001407953015,
+       "lo": 0.001060031388,
+       "mean": 0.00122166869
+      }
+     }
+    },
+    "offline": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 0.8914609217,
+       "lo": 0.8581033731,
+       "mean": 0.8746231325
+      },
+      "throughput_tok_s": {
+       "hi": 1.16568542,
+       "lo": 1.122440753,
+       "mean": 1.143858742
+      },
+      "tpot_mean_s": {
+       "hi": 1.574073111,
+       "lo": 1.464209012,
+       "mean": 1.518147567
+      },
+      "ttft_mean_s": {
+       "hi": 0.8834950806,
+       "lo": 0.8490528929,
+       "mean": 0.8661027965
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.2987249817,
+       "lo": 0.246213274,
+       "mean": 0.2712011353
+      },
+      "throughput_tok_s": {
+       "hi": 4.101951251,
+       "lo": 3.399897644,
+       "mean": 3.734463066
+      },
+      "tpot_mean_s": {
+       "hi": 2.56929311,
+       "lo": 1.974878191,
+       "mean": 2.252563191
+      },
+      "ttft_mean_s": {
+       "hi": 0.2938089802,
+       "lo": 0.2407821543,
+       "mean": 0.265977366
+      }
+     },
+     "rate": "offline",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.3440488112,
+       "lo": 0.2794608822,
+       "mean": 0.3100777068
+      },
+      "throughput_tok_s": {
+       "hi": 3.608735825,
+       "lo": 2.953632481,
+       "mean": 3.264793921
+      },
+      "tpot_mean_s": {
+       "hi": 1.662422831,
+       "lo": 1.324294258,
+       "mean": 1.483757733
+      },
+      "ttft_mean_s": {
+       "hi": 0.341469602,
+       "lo": 0.2761839467,
+       "mean": 0.3070967639
+      }
+     }
+    }
+   }
+  },
+  "l4": {
+   "code": {
+    "lowest": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.081168997,
+       "lo": 0.952310467,
+       "mean": 1.014696286
+      },
+      "throughput_tok_s": {
+       "hi": 1.000584773,
+       "lo": 0.9997112586,
+       "mean": 1.00014792
+      },
+      "tpot_mean_s": {
+       "hi": 1.537082995,
+       "lo": 1.246141149,
+       "mean": 1.38398785
+      },
+      "ttft_mean_s": {
+       "hi": 0.9140747758,
+       "lo": 0.7867400377,
+       "mean": 0.8480207683
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.07011053856,
+       "lo": 0.02473389508,
+       "mean": 0.04164260684
+      },
+      "throughput_tok_s": {
+       "hi": 1.031762595,
+       "lo": 1.002967221,
+       "mean": 1.017263026
+      },
+      "tpot_mean_s": {
+       "hi": 3.622299696,
+       "lo": 2.203472715,
+       "mean": 2.825179382
+      },
+      "ttft_mean_s": {
+       "hi": 0.04092781768,
+       "lo": 0.01200944176,
+       "mean": 0.02217025581
+      }
+     },
+     "rate": "0.2",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.06983927602,
+       "lo": 0.02411592625,
+       "mean": 0.04103947892
+      },
+      "throughput_tok_s": {
+       "hi": 1.031288143,
+       "lo": 1.003131855,
+       "mean": 1.017112574
+      },
+      "tpot_mean_s": {
+       "hi": 2.381348701,
+       "lo": 1.749864851,
+       "mean": 2.041332504
+      },
+      "ttft_mean_s": {
+       "hi": 0.04812021012,
+       "lo": 0.01420368122,
+       "mean": 0.02614352931
+      }
+     }
+    },
+    "middle": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.010333868,
+       "lo": 0.8477738195,
+       "mean": 0.9254915463
+      },
+      "throughput_tok_s": {
+       "hi": 1.001978699,
+       "lo": 0.9995607759,
+       "mean": 1.000769007
+      },
+      "tpot_mean_s": {
+       "hi": 1.845410137,
+       "lo": 1.637345825,
+       "mean": 1.738267696
+      },
+      "ttft_mean_s": {
+       "hi": 0.8641885991,
+       "lo": 0.7605878371,
+       "mean": 0.81073506
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.06319293541,
+       "lo": 0.03495668383,
+       "mean": 0.04700016451
+      },
+      "throughput_tok_s": {
+       "hi": 1.638918311,
+       "lo": 1.395272176,
+       "mean": 1.512196124
+      },
+      "tpot_mean_s": {
+       "hi": 5.673780377,
+       "lo": 4.748092501,
+       "mean": 5.190340457
+      },
+      "ttft_mean_s": {
+       "hi": 0.05251805846,
+       "lo": 0.02401996485,
+       "mean": 0.03551734672
+      }
+     },
+     "rate": "0.6",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.07094973078,
+       "lo": 0.03634988925,
+       "mean": 0.05078400197
+      },
+      "throughput_tok_s": {
+       "hi": 1.637784262,
+       "lo": 1.394093342,
+       "mean": 1.511034128
+      },
+      "tpot_mean_s": {
+       "hi": 3.125342324,
+       "lo": 2.852730729,
+       "mean": 2.985927006
+      },
+      "ttft_mean_s": {
+       "hi": 0.06521168109,
+       "lo": 0.02943050573,
+       "mean": 0.0438088205
+      }
+     }
+    },
+    "offline": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 0.9332824185,
+       "lo": 0.9201289299,
+       "mean": 0.9266823366
+      },
+      "throughput_tok_s": {
+       "hi": 1.083120045,
+       "lo": 1.048941837,
+       "mean": 1.065893958
+      },
+      "tpot_mean_s": {
+       "hi": 1.914812387,
+       "lo": 1.777677479,
+       "mean": 1.844971235
+      },
+      "ttft_mean_s": {
+       "hi": 0.9239192857,
+       "lo": 0.9107741324,
+       "mean": 0.9173231633
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.2522708368,
+       "lo": 0.2310777779,
+       "mean": 0.2414418862
+      },
+      "throughput_tok_s": {
+       "hi": 4.068652633,
+       "lo": 3.866803328,
+       "mean": 3.966444194
+      },
+      "tpot_mean_s": {
+       "hi": 5.872111846,
+       "lo": 5.344186674,
+       "mean": 5.601933762
+      },
+      "ttft_mean_s": {
+       "hi": 0.2474176626,
+       "lo": 0.2267067045,
+       "mean": 0.2368358987
+      }
+     },
+     "rate": "offline",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.2712142504,
+       "lo": 0.2502942977,
+       "mean": 0.2605443922
+      },
+      "throughput_tok_s": {
+       "hi": 3.824373598,
+       "lo": 3.620882106,
+       "mean": 3.72123715
+      },
+      "tpot_mean_s": {
+       "hi": 3.14688651,
+       "lo": 2.929649461,
+       "mean": 3.036325801
+      },
+      "ttft_mean_s": {
+       "hi": 0.268656953,
+       "lo": 0.2481145647,
+       "mean": 0.258181531
+      }
+     }
+    }
+   },
+   "conv": {
+    "lowest": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      },
+      "throughput_tok_s": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      },
+      "tpot_mean_s": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      },
+      "ttft_mean_s": {
+       "hi": 1.0,
+       "lo": 1.0,
+       "mean": 1.0
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.1270660908,
+       "lo": 0.03386748061,
+       "mean": 0.06560036865
+      },
+      "throughput_tok_s": {
+       "hi": 1.136629276,
+       "lo": 1.039265372,
+       "mean": 1.086857602
+      },
+      "tpot_mean_s": {
+       "hi": 0.8638000677,
+       "lo": 0.8289025777,
+       "mean": 0.8461714381
+      },
+      "ttft_mean_s": {
+       "hi": 0.006171995227,
+       "lo": 0.001641347945,
+       "mean": 0.003182827624
+      }
+     },
+     "rate": "0.25",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.1270660908,
+       "lo": 0.03386748061,
+       "mean": 0.06560036865
+      },
+      "throughput_tok_s": {
+       "hi": 1.136629276,
+       "lo": 1.039265372,
+       "mean": 1.086857602
+      },
+      "tpot_mean_s": {
+       "hi": 0.8638000677,
+       "lo": 0.8289025777,
+       "mean": 0.8461714381
+      },
+      "ttft_mean_s": {
+       "hi": 0.006171995227,
+       "lo": 0.001641347945,
+       "mean": 0.003182827624
+      }
+     }
+    },
+    "middle": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 1.003061311,
+       "lo": 0.9461449041,
+       "mean": 0.9741875323
+      },
+      "throughput_tok_s": {
+       "hi": 1.000036898,
+       "lo": 0.9999859312,
+       "mean": 1.000011414
+      },
+      "tpot_mean_s": {
+       "hi": 1.007023633,
+       "lo": 1.000712142,
+       "mean": 1.003862927
+      },
+      "ttft_mean_s": {
+       "hi": 0.9347447747,
+       "lo": 0.4153335291,
+       "mean": 0.6230817331
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.009607573656,
+       "lo": 0.006478078921,
+       "mean": 0.007889145732
+      },
+      "throughput_tok_s": {
+       "hi": 3.243373157,
+       "lo": 2.563071563,
+       "mean": 2.883226926
+      },
+      "tpot_mean_s": {
+       "hi": 1.070195182,
+       "lo": 0.9664614094,
+       "mean": 1.017006561
+      },
+      "ttft_mean_s": {
+       "hi": 0.000388896678,
+       "lo": 0.0002979251632,
+       "mean": 0.0003403852321
+      }
+     },
+     "rate": "0.75",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.009965922452,
+       "lo": 0.00658047615,
+       "mean": 0.008098179735
+      },
+      "throughput_tok_s": {
+       "hi": 3.243307623,
+       "lo": 2.563064842,
+       "mean": 2.883194017
+      },
+      "tpot_mean_s": {
+       "hi": 1.064329669,
+       "lo": 0.9643229627,
+       "mean": 1.013093056
+      },
+      "ttft_mean_s": {
+       "hi": 0.0008144738524,
+       "lo": 0.0003664158355,
+       "mean": 0.0005462930689
+      }
+     }
+    },
+    "offline": {
+     "paged_over_reserved": {
+      "normalized_latency_s_tok": {
+       "hi": 0.806954405,
+       "lo": 0.7526878078,
+       "mean": 0.7793489219
+      },
+      "throughput_tok_s": {
+       "hi": 1.311352578,
+       "lo": 1.231965506,
+       "mean": 1.271039395
+      },
+      "tpot_mean_s": {
+       "hi": 1.370756064,
+       "lo": 1.282204619,
+       "mean": 1.32574121
+      },
+      "ttft_mean_s": {
+       "hi": 0.7920790615,
+       "lo": 0.7369553974,
+       "mean": 0.7640202481
+      }
+     },
+     "paged_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.1959420062,
+       "lo": 0.1551096012,
+       "mean": 0.1743344098
+      },
+      "throughput_tok_s": {
+       "hi": 6.391818036,
+       "lo": 5.081087016,
+       "mean": 5.698893193
+      },
+      "tpot_mean_s": {
+       "hi": 1.804309946,
+       "lo": 1.464675609,
+       "mean": 1.625647185
+      },
+      "ttft_mean_s": {
+       "hi": 0.1889339682,
+       "lo": 0.1480840907,
+       "mean": 0.1672665982
+      }
+     },
+     "rate": "offline",
+     "reserved_over_static": {
+      "normalized_latency_s_tok": {
+       "hi": 0.2570407127,
+       "lo": 0.1946706312,
+       "mean": 0.2236923731
+      },
+      "throughput_tok_s": {
+       "hi": 5.114773466,
+       "lo": 3.930398716,
+       "mean": 4.483647964
+      },
+      "tpot_mean_s": {
+       "hi": 1.325883531,
+       "lo": 1.134043474,
+       "mean": 1.226217585
+      },
+      "ttft_mean_s": {
+       "hi": 0.2524004846,
+       "lo": 0.1898971854,
+       "mean": 0.2189295357
+      }
+     }
+    }
+   }
+  }
+ },
+ "config": {
+  "block_size": 16,
+  "max_batch": 64,
+  "max_prefill_tokens": 16384,
+  "platforms": {
+   "edge": {
+    "bandwidth_gb_s": 102.0,
+    "compute_efficiency": 0.5,
+    "device": "NVIDIA Jetson Orin Nano Super 8GB",
+    "kv_blocks": 1760,
+    "kv_budget_gb": 3.22970112,
+    "kv_bytes_per_token": 114688,
+    "kv_kib_per_token": 112.0,
+    "kv_tokens": 28160,
+    "memory_efficiency": 0.8,
+    "memory_gib": 8.0,
+    "model": "Llama-3.2-3B (INT8 weights, FP16 KV)",
+    "name": "Edge-8GB",
+    "overhead_ms": 2.0,
+    "parameters": 3212749824,
+    "parameters_billion": 3.212749824,
+    "peak_tflops_fp16": 17.0,
+    "reserved_gib": 2.0,
+    "weight_gb": 3.212749824
+   },
+   "l4": {
+    "bandwidth_gb_s": 300.0,
+    "compute_efficiency": 0.5,
+    "device": "NVIDIA L4 24GB",
+    "kv_blocks": 3400,
+    "kv_budget_gb": 7.132300903,
+    "kv_bytes_per_token": 131072,
+    "kv_kib_per_token": 128.0,
+    "kv_tokens": 54400,
+    "memory_efficiency": 0.8,
+    "memory_gib": 24.0,
+    "model": "Llama-3.1-8B (FP16 weights, FP16 KV)",
+    "name": "L4-24GB",
+    "overhead_ms": 2.0,
+    "parameters": 8030261248,
+    "parameters_billion": 8.030261248,
+    "peak_tflops_fp16": 121.0,
+    "reserved_gib": 2.399999999,
+    "weight_gb": 16.0605225
+   }
+  },
+  "rates_req_s": {
+   "edge": {
+    "code": [
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.3
+    ],
+    "conv": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "l4": {
+    "code": [
+     0.2,
+     0.4,
+     0.6,
+     0.8,
+     1.0
+    ],
+    "conv": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25
+    ]
+   }
+  },
+  "requests_per_window": 1000,
+  "seed": 20260101,
+  "watermark": 0.01,
+  "windows": 8
+ },
+ "littles_law": {
+  "max_rel_error": 5.592410125e-14,
+  "simulations": 576
+ },
+ "provenance": {
+  "code": {
+   "rows": 8819,
+   "sha256": "54e9a6d2a4bd06ba1e060304b900abbc74cbea53de96506e60fe5bb4f2277fb6",
+   "source": "azure"
+  },
+  "conv": {
+   "rows": 19366,
+   "sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+   "source": "azure"
+  }
+ },
+ "sensitivity": {
+  "edge": {
+   "code": {
+    "compute=0.25,memory=0.6": 2.42330713,
+    "compute=0.25,memory=0.8": 2.354163356,
+    "compute=0.25,memory=0.95": 2.320625159,
+    "compute=0.5,memory=0.6": 2.683697611,
+    "compute=0.5,memory=0.8": 2.559994286,
+    "compute=0.5,memory=0.95": 2.498710436,
+    "compute=0.75,memory=0.6": 2.914126215,
+    "compute=0.75,memory=0.8": 2.747110663,
+    "compute=0.75,memory=0.95": 2.662774284,
+    "max": 2.914126215,
+    "min": 2.320625159
+   },
+   "conv": {
+    "compute=0.25,memory=0.6": 3.416818879,
+    "compute=0.25,memory=0.8": 3.221126516,
+    "compute=0.25,memory=0.95": 3.115133445,
+    "compute=0.5,memory=0.6": 3.961552367,
+    "compute=0.5,memory=0.8": 3.734463066,
+    "compute=0.5,memory=0.95": 3.602728271,
+    "compute=0.75,memory=0.6": 4.28595801,
+    "compute=0.75,memory=0.8": 4.062692292,
+    "compute=0.75,memory=0.95": 3.927441018,
+    "max": 4.28595801,
+    "min": 3.115133445
+   }
+  },
+  "l4": {
+   "code": {
+    "compute=0.25,memory=0.6": 3.578986831,
+    "compute=0.25,memory=0.8": 3.372238462,
+    "compute=0.25,memory=0.95": 3.269794575,
+    "compute=0.5,memory=0.6": 4.303465341,
+    "compute=0.5,memory=0.8": 3.966444194,
+    "compute=0.5,memory=0.95": 3.793234822,
+    "compute=0.75,memory=0.6": 4.885711334,
+    "compute=0.75,memory=0.8": 4.465728942,
+    "compute=0.75,memory=0.95": 4.243194257,
+    "max": 4.885711334,
+    "min": 3.269794575
+   },
+   "conv": {
+    "compute=0.25,memory=0.6": 5.207859509,
+    "compute=0.25,memory=0.8": 4.869696999,
+    "compute=0.25,memory=0.95": 4.675666596,
+    "compute=0.5,memory=0.6": 6.018667767,
+    "compute=0.5,memory=0.8": 5.698893193,
+    "compute=0.5,memory=0.95": 5.498691117,
+    "compute=0.75,memory=0.6": 6.422934023,
+    "compute=0.75,memory=0.8": 6.14667423,
+    "compute=0.75,memory=0.95": 5.96790563,
+    "max": 6.422934023,
+    "min": 4.675666596
+   }
+  }
+ },
+ "sweep": {
+  "edge": {
+   "code": {
+    "0.05": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.004909292247,
+       "mean": 0.1133026195
+      },
+      "iterations": {
+       "ci95": 2287.173386,
+       "mean": 16491.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.08513208578,
+       "mean": 0.3291941071
+      },
+      "kv_utilization": {
+       "ci95": 0.0002481646149,
+       "mean": 0.997163091
+      },
+      "latency_mean_s": {
+       "ci95": 6.248762935,
+       "mean": 12.86092897
+      },
+      "mean_batch": {
+       "ci95": 1.118164175,
+       "mean": 3.626061881
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.4206836364,
+       "mean": 0.8449246141
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 4.117310846e-05,
+       "mean": 0.05000594806
+      },
+      "throughput_tok_s": {
+       "ci95": 0.05996737886,
+       "mean": 1.384741403
+      },
+      "tpot_mean_s": {
+       "ci95": 0.08967240548,
+       "mean": 0.2795878096
+      },
+      "tpot_p99_s": {
+       "ci95": 0.2399489277,
+       "mean": 1.837160927
+      },
+      "ttft_mean_s": {
+       "ci95": 4.472194496,
+       "mean": 7.436038677
+      },
+      "ttft_p50_s": {
+       "ci95": 1.718565323,
+       "mean": 3.243826172
+      },
+      "ttft_p99_s": {
+       "ci95": 30.06201191,
+       "mean": 43.67277071
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.004629866225,
+       "mean": 0.1138598915
+      },
+      "iterations": {
+       "ci95": 2073.749562,
+       "mean": 16806.625
+      },
+      "kv_occupancy": {
+       "ci95": 0.07849465733,
+       "mean": 0.4352370959
+      },
+      "kv_utilization": {
+       "ci95": 0.01870723529,
+       "mean": 0.5897116338
+      },
+      "latency_mean_s": {
+       "ci95": 6.1050998,
+       "mean": 12.16862374
+      },
+      "mean_batch": {
+       "ci95": 0.5494161987,
+       "mean": 2.696288182
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.4395297598,
+       "mean": 0.8240271954
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 4.496886162e-05,
+       "mean": 0.05000406354
+      },
+      "throughput_tok_s": {
+       "ci95": 0.0599588141,
+       "mean": 1.384688658
+      },
+      "tpot_mean_s": {
+       "ci95": 0.03993936286,
+       "mean": 0.1865615824
+      },
+      "tpot_p99_s": {
+       "ci95": 0.1158531266,
+       "mean": 1.185926827
+      },
+      "ttft_mean_s": {
+       "ci95": 5.29756734,
+       "mean": 8.261524579
+      },
+      "ttft_p50_s": {
+       "ci95": 1.913713275,
+       "mean": 3.366720596
+      },
+      "ttft_p99_s": {
+       "ci95": 35.02635209,
+       "mean": 50.59658896
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.01137108146,
+       "mean": 0.1800452861
+      },
+      "iterations": {
+       "ci95": 1225.266043,
+       "mean": 20643.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.09131797902,
+       "mean": 0.5526927953
+      },
+      "kv_utilization": {
+       "ci95": 0.0402231777,
+       "mean": 0.4555225336
+      },
+      "latency_mean_s": {
+       "ci95": 41.94186754,
+       "mean": 85.56937187
+      },
+      "mean_batch": {
+       "ci95": 0.4470997807,
+       "mean": 2.953582401
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 3.36604401,
+       "mean": 6.765420892
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0002831644178,
+       "mean": 0.04978952562
+      },
+      "throughput_tok_s": {
+       "ci95": 0.05799241,
+       "mean": 1.378630482
+      },
+      "tpot_mean_s": {
+       "ci95": 0.003892107679,
+       "mean": 0.05864661194
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0003342814423,
+       "mean": 0.08009663611
+      },
+      "ttft_mean_s": {
+       "ci95": 41.83444721,
+       "mean": 83.99476361
+      },
+      "ttft_p50_s": {
+       "ci95": 19.96692193,
+       "mean": 25.37227136
+      },
+      "ttft_p99_s": {
+       "ci95": 190.0559243,
+       "mean": 442.9601472
+      }
+     }
+    },
+    "0.1": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.01077094652,
+       "mean": 0.2064610874
+      },
+      "iterations": {
+       "ci95": 2001.452545,
+       "mean": 11734.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.09799809015,
+       "mean": 0.4873658055
+      },
+      "kv_utilization": {
+       "ci95": 0.0003518214292,
+       "mean": 0.996895341
+      },
+      "latency_mean_s": {
+       "ci95": 14.48894319,
+       "mean": 32.3487016
+      },
+      "mean_batch": {
+       "ci95": 1.433851378,
+       "mean": 5.820988811
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.048331206,
+       "mean": 2.272067324
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0004045747304,
+       "mean": 0.09967740647
+      },
+      "throughput_tok_s": {
+       "ci95": 0.115863817,
+       "mean": 2.760000131
+      },
+      "tpot_mean_s": {
+       "ci95": 0.08907392275,
+       "mean": 0.4274861335
+      },
+      "tpot_p99_s": {
+       "ci95": 0.1475430625,
+       "mean": 2.146642415
+      },
+      "ttft_mean_s": {
+       "ci95": 12.70609208,
+       "mean": 23.65015995
+      },
+      "ttft_p50_s": {
+       "ci95": 6.238818668,
+       "mean": 8.150903572
+      },
+      "ttft_p99_s": {
+       "ci95": 67.40118106,
+       "mean": 133.1927753
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.01006066079,
+       "mean": 0.2083232485
+      },
+      "iterations": {
+       "ci95": 1740.67241,
+       "mean": 12275.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.08000485803,
+       "mean": 0.5881148307
+      },
+      "kv_utilization": {
+       "ci95": 0.02400469204,
+       "mean": 0.5737295105
+      },
+      "latency_mean_s": {
+       "ci95": 14.69464987,
+       "mean": 31.69061926
+      },
+      "mean_batch": {
+       "ci95": 0.614402086,
+       "mean": 3.789288489
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.107660388,
+       "mean": 2.308345831
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0004314499958,
+       "mean": 0.09966027027
+      },
+      "throughput_tok_s": {
+       "ci95": 0.1158643541,
+       "mean": 2.759522354
+      },
+      "tpot_mean_s": {
+       "ci95": 0.03318059845,
+       "mean": 0.2461461095
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0474946852,
+       "mean": 1.215411772
+      },
+      "ttft_mean_s": {
+       "ci95": 13.90143434,
+       "mean": 26.15046636
+      },
+      "ttft_p50_s": {
+       "ci95": 6.511924689,
+       "mean": 8.177685776
+      },
+      "ttft_p99_s": {
+       "ci95": 72.89050359,
+       "mean": 146.8683741
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.01765858611,
+       "mean": 0.4079008055
+      },
+      "iterations": {
+       "ci95": 986.0399842,
+       "mean": 16460.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.05521065248,
+       "mean": 0.761610355
+      },
+      "kv_utilization": {
+       "ci95": 0.01775607461,
+       "mean": 0.405515049
+      },
+      "latency_mean_s": {
+       "ci95": 168.3624194,
+       "mean": 278.0707734
+      },
+      "mean_batch": {
+       "ci95": 0.3110109059,
+       "mean": 3.969578324
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 13.48083531,
+       "mean": 21.94352783
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.001389213152,
+       "mean": 0.09849290693
+      },
+      "throughput_tok_s": {
+       "ci95": 0.1109952905,
+       "mean": 2.726726497
+      },
+      "tpot_mean_s": {
+       "ci95": 0.002956512394,
+       "mean": 0.06879700574
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0001165304026,
+       "mean": 0.08047491589
+      },
+      "ttft_mean_s": {
+       "ci95": 168.2806323,
+       "mean": 276.2244778
+      },
+      "ttft_p50_s": {
+       "ci95": 201.3965938,
+       "mean": 238.9742848
+      },
+      "ttft_p99_s": {
+       "ci95": 303.2350716,
+       "mean": 753.386117
+      }
+     }
+    },
+    "0.15": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.01416065583,
+       "mean": 0.2874655772
+      },
+      "iterations": {
+       "ci95": 1556.48894,
+       "mean": 8273.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.0901093744,
+       "mean": 0.6277105018
+      },
+      "kv_utilization": {
+       "ci95": 0.0003058039128,
+       "mean": 0.9967331698
+      },
+      "latency_mean_s": {
+       "ci95": 19.66457955,
+       "mean": 51.54971578
+      },
+      "mean_batch": {
+       "ci95": 1.399586199,
+       "mean": 7.814014108
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.495959936,
+       "mean": 3.71722793
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.00111085946,
+       "mean": 0.1489301474
+      },
+      "throughput_tok_s": {
+       "ci95": 0.1689980474,
+       "mean": 4.123464702
+      },
+      "tpot_mean_s": {
+       "ci95": 0.07445081342,
+       "mean": 0.530354547
+      },
+      "tpot_p99_s": {
+       "ci95": 0.06789544015,
+       "mean": 2.074412215
+      },
+      "ttft_mean_s": {
+       "ci95": 18.01548064,
+       "mean": 40.2797394
+      },
+      "ttft_p50_s": {
+       "ci95": 9.765005349,
+       "mean": 15.14846412
+      },
+      "ttft_p99_s": {
+       "ci95": 80.35991789,
+       "mean": 195.9965789
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.01331368489,
+       "mean": 0.2910566774
+      },
+      "iterations": {
+       "ci95": 1350.782526,
+       "mean": 8985.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.07032998957,
+       "mean": 0.7207008713
+      },
+      "kv_utilization": {
+       "ci95": 0.02070405371,
+       "mean": 0.5609271929
+      },
+      "latency_mean_s": {
+       "ci95": 20.60480666,
+       "mean": 51.33069931
+      },
+      "mean_batch": {
+       "ci95": 0.5672620685,
+       "mean": 4.783520054
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.62080566,
+       "mean": 3.831597736
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.001167327218,
+       "mean": 0.1488808328
+      },
+      "throughput_tok_s": {
+       "ci95": 0.169226527,
+       "mean": 4.122098184
+      },
+      "tpot_mean_s": {
+       "ci95": 0.02633208486,
+       "mean": 0.2865582244
+      },
+      "tpot_p99_s": {
+       "ci95": 0.04888512286,
+       "mean": 1.178017849
+      },
+      "ttft_mean_s": {
+       "ci95": 19.94103198,
+       "mean": 44.48855946
+      },
+      "ttft_p50_s": {
+       "ci95": 11.57479461,
+       "mean": 18.21618416
+      },
+      "ttft_p99_s": {
+       "ci95": 85.61680128,
+       "mean": 213.8855575
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.02463711586,
+       "mean": 0.6219500281
+      },
+      "iterations": {
+       "ci95": 901.863911,
+       "mean": 15422.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.02332578003,
+       "mean": 0.812464571
+      },
+      "kv_utilization": {
+       "ci95": 0.01565940723,
+       "mean": 0.398998875
+      },
+      "latency_mean_s": {
+       "ci95": 262.9086218,
+       "mean": 490.2602999
+      },
+      "mean_batch": {
+       "ci95": 0.1856244352,
+       "mean": 4.227333386
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 21.05709242,
+       "mean": 38.7917326
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.002809720407,
+       "mean": 0.1446784342
+      },
+      "throughput_tok_s": {
+       "ci95": 0.1587423671,
+       "mean": 4.00469655
+      },
+      "tpot_mean_s": {
+       "ci95": 0.001250625597,
+       "mean": 0.07181885376
+      },
+      "tpot_p99_s": {
+       "ci95": 9.971304642e-05,
+       "mean": 0.0804881398
+      },
+      "ttft_mean_s": {
+       "ci95": 262.8532211,
+       "mean": 488.3448419
+      },
+      "ttft_p50_s": {
+       "ci95": 296.0998744,
+       "mean": 479.8564122
+      },
+      "ttft_p99_s": {
+       "ci95": 427.0143749,
+       "mean": 1096.259309
+      }
+     }
+    },
+    "0.2": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.01786655097,
+       "mean": 0.3627975433
+      },
+      "iterations": {
+       "ci95": 1151.752863,
+       "mean": 5954.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.06540360369,
+       "mean": 0.7494411653
+      },
+      "kv_utilization": {
+       "ci95": 0.0002966772623,
+       "mean": 0.9965787694
+      },
+      "latency_mean_s": {
+       "ci95": 35.28778002,
+       "mean": 80.10920953
+      },
+      "mean_batch": {
+       "ci95": 1.337113764,
+       "mean": 9.744866079
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.732256073,
+       "mean": 5.868953109
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.002127232561,
+       "mean": 0.197709588
+      },
+      "throughput_tok_s": {
+       "ci95": 0.2209497967,
+       "mean": 5.473662226
+      },
+      "tpot_mean_s": {
+       "ci95": 0.04955582969,
+       "mean": 0.6149930385
+      },
+      "tpot_p99_s": {
+       "ci95": 0.09631312264,
+       "mean": 2.11067427
+      },
+      "ttft_mean_s": {
+       "ci95": 34.10379774,
+       "mean": 66.33523946
+      },
+      "ttft_p50_s": {
+       "ci95": 39.33352186,
+       "mean": 48.46841235
+      },
+      "ttft_p99_s": {
+       "ci95": 99.80229072,
+       "mean": 248.9246856
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.01753048497,
+       "mean": 0.3696628455
+      },
+      "iterations": {
+       "ci95": 963.9508969,
+       "mean": 6953.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.04476496773,
+       "mean": 0.8141062853
+      },
+      "kv_utilization": {
+       "ci95": 0.01974339225,
+       "mean": 0.5537817803
+      },
+      "latency_mean_s": {
+       "ci95": 40.39025845,
+       "mean": 83.02975597
+      },
+      "mean_batch": {
+       "ci95": 0.45058387,
+       "mean": 5.505497827
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 3.192052826,
+       "mean": 6.294234905
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.002223589458,
+       "mean": 0.1976238271
+      },
+      "throughput_tok_s": {
+       "ci95": 0.2215417818,
+       "mean": 5.47128497
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01587330427,
+       "mean": 0.3084047114
+      },
+      "tpot_p99_s": {
+       "ci95": 0.02835365768,
+       "mean": 1.139048203
+      },
+      "ttft_mean_s": {
+       "ci95": 39.95960376,
+       "mean": 75.25841184
+      },
+      "ttft_p50_s": {
+       "ci95": 44.74183111,
+       "mean": 57.7623821
+      },
+      "ttft_p99_s": {
+       "ci95": 107.3313489,
+       "mean": 267.5716159
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.01683822258,
+       "mean": 0.7748208544
+      },
+      "iterations": {
+       "ci95": 958.0993016,
+       "mean": 15269.125
+      },
+      "kv_occupancy": {
+       "ci95": 0.01721648525,
+       "mean": 0.8208020731
+      },
+      "kv_utilization": {
+       "ci95": 0.01626392204,
+       "mean": 0.3986381177
+      },
+      "latency_mean_s": {
+       "ci95": 304.1317088,
+       "mean": 656.0717938
+      },
+      "mean_batch": {
+       "ci95": 0.160062185,
+       "mean": 4.27319837
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 24.46152468,
+       "mean": 52.08495744
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.005328151657,
+       "mean": 0.1794354398
+      },
+      "throughput_tok_s": {
+       "ci95": 0.2860652259,
+       "mean": 4.970442342
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0009166111254,
+       "mean": 0.07235108549
+      },
+      "tpot_p99_s": {
+       "ci95": 9.971304642e-05,
+       "mean": 0.0804881398
+      },
+      "ttft_mean_s": {
+       "ci95": 304.0774142,
+       "mean": 654.1459244
+      },
+      "ttft_p50_s": {
+       "ci95": 321.9108048,
+       "mean": 665.2104028
+      },
+      "ttft_p99_s": {
+       "ci95": 529.4520636,
+       "mean": 1376.695975
+      }
+     }
+    },
+    "0.3": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.02657466259,
+       "mean": 0.5148832294
+      },
+      "iterations": {
+       "ci95": 638.2495002,
+       "mean": 4034.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.03103592681,
+       "mean": 0.8638398745
+      },
+      "kv_utilization": {
+       "ci95": 0.0002757434481,
+       "mean": 0.9964492085
+      },
+      "latency_mean_s": {
+       "ci95": 73.5762248,
+       "mean": 148.8553182
+      },
+      "mean_batch": {
+       "ci95": 1.225668163,
+       "mean": 11.63117895
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 5.8396449,
+       "mean": 11.15797883
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.005204137258,
+       "mean": 0.2931370649
+      },
+      "throughput_tok_s": {
+       "ci95": 0.3071914582,
+       "mean": 8.113641028
+      },
+      "tpot_mean_s": {
+       "ci95": 0.03901310794,
+       "mean": 0.6698233726
+      },
+      "tpot_p99_s": {
+       "ci95": 0.1753748178,
+       "mean": 1.892749086
+      },
+      "ttft_mean_s": {
+       "ci95": 72.86038961,
+       "mean": 132.8361714
+      },
+      "ttft_p50_s": {
+       "ci95": 90.25401724,
+       "mean": 126.9855831
+      },
+      "ttft_p99_s": {
+       "ci95": 108.6962955,
+       "mean": 328.4654547
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.02657382768,
+       "mean": 0.5302586478
+      },
+      "iterations": {
+       "ci95": 548.0802281,
+       "mean": 5501.625
+      },
+      "kv_occupancy": {
+       "ci95": 0.02047752392,
+       "mean": 0.8887797764
+      },
+      "kv_utilization": {
+       "ci95": 0.01812720626,
+       "mean": 0.5477521978
+      },
+      "latency_mean_s": {
+       "ci95": 81.62131,
+       "mean": 156.7941259
+      },
+      "mean_batch": {
+       "ci95": 0.3754622316,
+       "mean": 6.105620049
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 6.527472201,
+       "mean": 12.06433852
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.005458095957,
+       "mean": 0.2928672676
+      },
+      "throughput_tok_s": {
+       "ci95": 0.3073584777,
+       "mean": 8.106036148
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01016727123,
+       "mean": 0.3222484823
+      },
+      "tpot_p99_s": {
+       "ci95": 0.07522931808,
+       "mean": 1.104237382
+      },
+      "ttft_mean_s": {
+       "ci95": 81.38600614,
+       "mean": 148.2958594
+      },
+      "ttft_p50_s": {
+       "ci95": 97.56832085,
+       "mean": 139.9845829
+      },
+      "ttft_p99_s": {
+       "ci95": 116.0834421,
+       "mean": 354.5848537
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.05204101006,
+       "mean": 0.9458320792
+      },
+      "iterations": {
+       "ci95": 1038.358371,
+       "mean": 15082.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.01172797582,
+       "mean": 0.8302883375
+      },
+      "kv_utilization": {
+       "ci95": 0.01472159429,
+       "mean": 0.3971376788
+      },
+      "latency_mean_s": {
+       "ci95": 321.2491147,
+       "mean": 925.9664004
+      },
+      "mean_batch": {
+       "ci95": 0.1485607029,
+       "mean": 4.324478093
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 26.11470272,
+       "mean": 73.60550079
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01764915498,
+       "mean": 0.2182937031
+      },
+      "throughput_tok_s": {
+       "ci95": 0.5358677788,
+       "mean": 6.042021734
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0006098998225,
+       "mean": 0.07293085055
+      },
+      "tpot_p99_s": {
+       "ci95": 9.971304643e-05,
+       "mean": 0.0804881398
+      },
+      "ttft_mean_s": {
+       "ci95": 321.2001069,
+       "mean": 924.0251714
+      },
+      "ttft_p50_s": {
+       "ci95": 341.3879292,
+       "mean": 926.3557093
+      },
+      "ttft_p99_s": {
+       "ci95": 596.6532085,
+       "mean": 1781.474365
+      }
+     }
+    },
+    "offline": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 223.5221915,
+       "mean": 2683.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.004272004005,
+       "mean": 0.932430864
+      },
+      "kv_utilization": {
+       "ci95": 0.0002989185904,
+       "mean": 0.9963341046
+      },
+      "latency_mean_s": {
+       "ci95": 37.44298504,
+       "mean": 859.6300978
+      },
+      "mean_batch": {
+       "ci95": 1.043057133,
+       "mean": 12.87869585
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.807845158,
+       "mean": 67.74186294
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.02539725478,
+       "mean": 0.5894781444
+      },
+      "throughput_tok_s": {
+       "ci95": 1.226012503,
+       "mean": 16.34181014
+      },
+      "tpot_mean_s": {
+       "ci95": 0.03711208872,
+       "mean": 0.6490773349
+      },
+      "tpot_p99_s": {
+       "ci95": 0.09704832647,
+       "mean": 1.665532904
+      },
+      "ttft_mean_s": {
+       "ci95": 37.91799646,
+       "mean": 842.0468533
+      },
+      "ttft_p50_s": {
+       "ci95": 40.58448741,
+       "mean": 843.6029159
+      },
+      "ttft_p99_s": {
+       "ci95": 77.09683936,
+       "mean": 1663.683162
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 255.5376911,
+       "mean": 4508.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.003554174167,
+       "mean": 0.9317069113
+      },
+      "kv_utilization": {
+       "ci95": 0.01780933847,
+       "mean": 0.5455403201
+      },
+      "latency_mean_s": {
+       "ci95": 37.03831469,
+       "mean": 889.6039825
+      },
+      "mean_batch": {
+       "ci95": 0.3167001676,
+       "mean": 6.478209062
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.77587968,
+       "mean": 70.51972012
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0257153099,
+       "mean": 0.5666627441
+      },
+      "throughput_tok_s": {
+       "ci95": 1.213903638,
+       "mean": 15.70992725
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01122910308,
+       "mean": 0.3165577748
+      },
+      "tpot_p99_s": {
+       "ci95": 0.06794861528,
+       "mean": 1.03710721
+      },
+      "ttft_mean_s": {
+       "ci95": 37.15008797,
+       "mean": 880.6738367
+      },
+      "ttft_p50_s": {
+       "ci95": 40.57198146,
+       "mean": 881.8548675
+      },
+      "ttft_p99_s": {
+       "ci95": 74.81505657,
+       "mean": 1741.65273
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 1051.915734,
+       "mean": 14998.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.01073792374,
+       "mean": 0.8336466174
+      },
+      "kv_utilization": {
+       "ci95": 0.0147063779,
+       "mean": 0.396961078
+      },
+      "latency_mean_s": {
+       "ci95": 67.99540828,
+       "mean": 2173.602157
+      },
+      "mean_batch": {
+       "ci95": 0.144359668,
+       "mean": 4.343238376
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 7.007982567,
+       "mean": 173.3374582
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.00728431096,
+       "mean": 0.2301509132
+      },
+      "throughput_tok_s": {
+       "ci95": 0.3296726749,
+       "mean": 6.372364079
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0005097087634,
+       "mean": 0.07311481402
+      },
+      "tpot_p99_s": {
+       "ci95": 9.97086036e-05,
+       "mean": 0.08048813277
+      },
+      "ttft_mean_s": {
+       "ci95": 68.01557742,
+       "mean": 2171.655869
+      },
+      "ttft_p50_s": {
+       "ci95": 67.2388234,
+       "mean": 2140.411156
+      },
+      "ttft_p99_s": {
+       "ci95": 139.7067817,
+       "mean": 4313.020051
+      }
+     }
+    }
+   },
+   "conv": {
+    "0.1": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.06884461663,
+       "mean": 0.6144423039
+      },
+      "iterations": {
+       "ci95": 15961.40519,
+       "mean": 121684.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.008981240326,
+       "mean": 0.08209765057
+      },
+      "kv_utilization": {
+       "ci95": 0.0005870886952,
+       "mean": 0.994305176
+      },
+      "latency_mean_s": {
+       "ci95": 2.075537805,
+       "mean": 10.9087246
+      },
+      "mean_batch": {
+       "ci95": 0.1552766184,
+       "mean": 1.741634363
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.005000957211,
+       "mean": 0.0597786067
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 5.690022535e-05,
+       "mean": 0.1000122152
+      },
+      "throughput_tok_s": {
+       "ci95": 4.196935903,
+       "mean": 20.3279022
+      },
+      "tpot_mean_s": {
+       "ci95": 0.001476212636,
+       "mean": 0.05000699625
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01850948113,
+       "mean": 0.09749490509
+      },
+      "ttft_mean_s": {
+       "ci95": 0.1513239854,
+       "mean": 0.9103639039
+      },
+      "ttft_p50_s": {
+       "ci95": 0.1288782909,
+       "mean": 0.656724204
+      },
+      "ttft_p99_s": {
+       "ci95": 0.570716932,
+       "mean": 3.740042675
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.06884461663,
+       "mean": 0.6144423039
+      },
+      "iterations": {
+       "ci95": 15961.40519,
+       "mean": 121684.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.01132857888,
+       "mean": 0.1347347407
+      },
+      "kv_utilization": {
+       "ci95": 0.02383112454,
+       "mean": 0.6041562633
+      },
+      "latency_mean_s": {
+       "ci95": 2.075537805,
+       "mean": 10.9087246
+      },
+      "mean_batch": {
+       "ci95": 0.1552766184,
+       "mean": 1.741634363
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.005000957211,
+       "mean": 0.0597786067
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 5.690022535e-05,
+       "mean": 0.1000122152
+      },
+      "throughput_tok_s": {
+       "ci95": 4.196935903,
+       "mean": 20.3279022
+      },
+      "tpot_mean_s": {
+       "ci95": 0.001476212636,
+       "mean": 0.05000699625
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01850948113,
+       "mean": 0.09749490509
+      },
+      "ttft_mean_s": {
+       "ci95": 0.1513239854,
+       "mean": 0.9103639039
+      },
+      "ttft_p50_s": {
+       "ci95": 0.1288782909,
+       "mean": 0.656724204
+      },
+      "ttft_p99_s": {
+       "ci95": 0.570716932,
+       "mean": 3.740042675
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.08249827367,
+       "mean": 0.7601357968
+      },
+      "iterations": {
+       "ci95": 15194.16222,
+       "mean": 133996.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.0603013182,
+       "mean": 0.2367323951
+      },
+      "kv_utilization": {
+       "ci95": 0.05008936637,
+       "mean": 0.3820241313
+      },
+      "latency_mean_s": {
+       "ci95": 6.200202445,
+       "mean": 24.22341985
+      },
+      "mean_batch": {
+       "ci95": 0.2523310071,
+       "mean": 1.860879194
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.04298221937,
+       "mean": 0.1853616541
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0001622290478,
+       "mean": 0.09979270552
+      },
+      "throughput_tok_s": {
+       "ci95": 4.186441654,
+       "mean": 20.28416892
+      },
+      "tpot_mean_s": {
+       "ci95": 0.002291976269,
+       "mean": 0.05002050054
+      },
+      "tpot_p99_s": {
+       "ci95": 0.00354930598,
+       "mean": 0.0754134523
+      },
+      "ttft_mean_s": {
+       "ci95": 4.125255456,
+       "mean": 14.06378232
+      },
+      "ttft_p50_s": {
+       "ci95": 3.917703728,
+       "mean": 9.795773566
+      },
+      "ttft_p99_s": {
+       "ci95": 17.08671905,
+       "mean": 66.21225076
+      }
+     }
+    },
+    "0.2": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.04980221566,
+       "mean": 0.8552058395
+      },
+      "iterations": {
+       "ci95": 5742.702195,
+       "mean": 76732.125
+      },
+      "kv_occupancy": {
+       "ci95": 0.0210925737,
+       "mean": 0.1357921244
+      },
+      "kv_utilization": {
+       "ci95": 0.0005756638869,
+       "mean": 0.9942708885
+      },
+      "latency_mean_s": {
+       "ci95": 2.475302328,
+       "mean": 12.67930412
+      },
+      "mean_batch": {
+       "ci95": 0.4448401776,
+       "mean": 2.894708831
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.007202054716,
+       "mean": 0.0697350069
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0002522626618,
+       "mean": 0.1996450456
+      },
+      "throughput_tok_s": {
+       "ci95": 8.381499268,
+       "mean": 40.5803509
+      },
+      "tpot_mean_s": {
+       "ci95": 0.003287102246,
+       "mean": 0.0588382031
+      },
+      "tpot_p99_s": {
+       "ci95": 0.02979397148,
+       "mean": 0.1355993468
+      },
+      "ttft_mean_s": {
+       "ci95": 0.1908363052,
+       "mean": 1.031031714
+      },
+      "ttft_p50_s": {
+       "ci95": 0.1050108737,
+       "mean": 0.7080526755
+      },
+      "ttft_p99_s": {
+       "ci95": 0.8451328055,
+       "mean": 4.497007604
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.04979869546,
+       "mean": 0.8552083229
+      },
+      "iterations": {
+       "ci95": 5742.797223,
+       "mean": 76732.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.03136958305,
+       "mean": 0.2229941345
+      },
+      "kv_utilization": {
+       "ci95": 0.02330168352,
+       "mean": 0.6030860414
+      },
+      "latency_mean_s": {
+       "ci95": 2.476441392,
+       "mean": 12.67906676
+      },
+      "mean_batch": {
+       "ci95": 0.4450144315,
+       "mean": 2.894168856
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.007166617867,
+       "mean": 0.06971724953
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0002522626618,
+       "mean": 0.1996450456
+      },
+      "throughput_tok_s": {
+       "ci95": 8.381499268,
+       "mean": 40.5803509
+      },
+      "tpot_mean_s": {
+       "ci95": 0.003234037991,
+       "mean": 0.05875903732
+      },
+      "tpot_p99_s": {
+       "ci95": 0.02805631646,
+       "mean": 0.1339750389
+      },
+      "ttft_mean_s": {
+       "ci95": 0.1927286883,
+       "mean": 1.035145178
+      },
+      "ttft_p50_s": {
+       "ci95": 0.1051828643,
+       "mean": 0.7088303035
+      },
+      "ttft_p99_s": {
+       "ci95": 0.8663611499,
+       "mean": 4.544487919
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.01829180247,
+       "mean": 0.9849034313
+      },
+      "iterations": {
+       "ci95": 3890.604578,
+       "mean": 58449.5
+      },
+      "kv_occupancy": {
+       "ci95": 0.07703021538,
+       "mean": 0.8074307332
+      },
+      "kv_utilization": {
+       "ci95": 0.01510600377,
+       "mean": 0.2533420475
+      },
+      "latency_mean_s": {
+       "ci95": 229.3444272,
+       "mean": 397.4874591
+      },
+      "mean_batch": {
+       "ci95": 0.6333314718,
+       "mean": 4.716749392
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.411720929,
+       "mean": 3.928207443
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0143477837,
+       "mean": 0.1694566366
+      },
+      "throughput_tok_s": {
+       "ci95": 7.721771431,
+       "mean": 34.41089383
+      },
+      "tpot_mean_s": {
+       "ci95": 0.002333851522,
+       "mean": 0.06892503228
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0005574356821,
+       "mean": 0.07835104627
+      },
+      "ttft_mean_s": {
+       "ci95": 228.8498526,
+       "mean": 383.4744245
+      },
+      "ttft_p50_s": {
+       "ci95": 212.915227,
+       "mean": 314.4024727
+      },
+      "ttft_p99_s": {
+       "ci95": 485.9693977,
+       "mean": 940.8515489
+      }
+     }
+    },
+    "0.3": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.02755194916,
+       "mean": 0.9453632044
+      },
+      "iterations": {
+       "ci95": 3105.670713,
+       "mean": 49710.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.04193020467,
+       "mean": 0.2190019493
+      },
+      "kv_utilization": {
+       "ci95": 0.0005671816513,
+       "mean": 0.9942458674
+      },
+      "latency_mean_s": {
+       "ci95": 3.055370655,
+       "mean": 15.13685336
+      },
+      "mean_batch": {
+       "ci95": 0.8947425702,
+       "mean": 4.682227727
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.01062464344,
+       "mean": 0.08345666381
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0006019552229,
+       "mean": 0.298656992
+      },
+      "throughput_tok_s": {
+       "ci95": 12.57224133,
+       "mean": 60.71580667
+      },
+      "tpot_mean_s": {
+       "ci95": 0.006065359031,
+       "mean": 0.07096531768
+      },
+      "tpot_p99_s": {
+       "ci95": 0.04755376994,
+       "mean": 0.1839091853
+      },
+      "ttft_mean_s": {
+       "ci95": 0.257454765,
+       "mean": 1.200025938
+      },
+      "ttft_p50_s": {
+       "ci95": 0.0709050076,
+       "mean": 0.7635104186
+      },
+      "ttft_p99_s": {
+       "ci95": 1.333182167,
+       "mean": 5.640922278
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.02749374605,
+       "mean": 0.9454737435
+      },
+      "iterations": {
+       "ci95": 3096.089824,
+       "mean": 49714.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.06336596606,
+       "mean": 0.3561448815
+      },
+      "kv_utilization": {
+       "ci95": 0.02271620246,
+       "mean": 0.6016648389
+      },
+      "latency_mean_s": {
+       "ci95": 3.097567307,
+       "mean": 15.17438843
+      },
+      "mean_batch": {
+       "ci95": 0.8842494143,
+       "mean": 4.645449799
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.01039952629,
+       "mean": 0.08377266295
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0005953712637,
+       "mean": 0.2986534139
+      },
+      "throughput_tok_s": {
+       "ci95": 12.57154683,
+       "mean": 60.71494157
+      },
+      "tpot_mean_s": {
+       "ci95": 0.005548026523,
+       "mean": 0.06983168734
+      },
+      "tpot_p99_s": {
+       "ci95": 0.03586588822,
+       "mean": 0.1654805979
+      },
+      "ttft_mean_s": {
+       "ci95": 0.2716851908,
+       "mean": 1.349595306
+      },
+      "ttft_p50_s": {
+       "ci95": 0.07650846463,
+       "mean": 0.7742484291
+      },
+      "ttft_p99_s": {
+       "ci95": 2.370772551,
+       "mean": 8.29983467
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.009669908189,
+       "mean": 0.9953288713
+      },
+      "iterations": {
+       "ci95": 6231.784235,
+       "mean": 53151.125
+      },
+      "kv_occupancy": {
+       "ci95": 0.01069941114,
+       "mean": 0.8809039547
+      },
+      "kv_utilization": {
+       "ci95": 0.01942098058,
+       "mean": 0.2483178973
+      },
+      "latency_mean_s": {
+       "ci95": 298.5779856,
+       "mean": 1138.359529
+      },
+      "mean_batch": {
+       "ci95": 0.6358002123,
+       "mean": 5.113703519
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 3.657405235,
+       "mean": 11.2410644
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01929665954,
+       "mean": 0.1749534263
+      },
+      "throughput_tok_s": {
+       "ci95": 8.03327188,
+       "mean": 35.47779996
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0008305577536,
+       "mean": 0.07130976597
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0005449086547,
+       "mean": 0.07847709239
+      },
+      "ttft_mean_s": {
+       "ci95": 298.3902243,
+       "mean": 1123.905709
+      },
+      "ttft_p50_s": {
+       "ci95": 287.6756131,
+       "mean": 1042.868374
+      },
+      "ttft_p99_s": {
+       "ci95": 608.4164018,
+       "mean": 2422.541957
+      }
+     }
+    },
+    "0.4": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.0170210324,
+       "mean": 0.9774673465
+      },
+      "iterations": {
+       "ci95": 3073.213688,
+       "mean": 32721.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.07747321561,
+       "mean": 0.3443372491
+      },
+      "kv_utilization": {
+       "ci95": 0.0005491274313,
+       "mean": 0.9942009035
+      },
+      "latency_mean_s": {
+       "ci95": 4.120972494,
+       "mean": 18.801496
+      },
+      "mean_batch": {
+       "ci95": 1.634247922,
+       "mean": 7.43364213
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.01660734412,
+       "mean": 0.1038274192
+      },
+      "preemptions": {
+       "ci95": 1.866058412,
+       "mean": 1.875
+      },
+      "throughput_req_s": {
+       "ci95": 0.0007325077448,
+       "mean": 0.3967595598
+      },
+      "throughput_tok_s": {
+       "ci95": 16.70414156,
+       "mean": 80.66185936
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01082852718,
+       "mean": 0.08795518729
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0537564291,
+       "mean": 0.2280750818
+      },
+      "ttft_mean_s": {
+       "ci95": 0.3707221508,
+       "mean": 1.539874871
+      },
+      "ttft_p50_s": {
+       "ci95": 0.1374903489,
+       "mean": 0.8716889697
+      },
+      "ttft_p99_s": {
+       "ci95": 2.577266807,
+       "mean": 8.589967535
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.01716301953,
+       "mean": 0.9780911946
+      },
+      "iterations": {
+       "ci95": 3070.221779,
+       "mean": 32785.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.1077494469,
+       "mean": 0.5395376942
+      },
+      "kv_utilization": {
+       "ci95": 0.02090792033,
+       "mean": 0.5988454608
+      },
+      "latency_mean_s": {
+       "ci95": 4.801701991,
+       "mean": 19.60656959
+      },
+      "mean_batch": {
+       "ci95": 1.47548114,
+       "mean": 7.101053243
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.02027627516,
+       "mean": 0.11297792
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0007046252552,
+       "mean": 0.3966283976
+      },
+      "throughput_tok_s": {
+       "ci95": 16.68192666,
+       "mean": 80.63126824
+      },
+      "tpot_mean_s": {
+       "ci95": 0.008422866207,
+       "mean": 0.08259822104
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0416113831,
+       "mean": 0.1744175503
+      },
+      "ttft_mean_s": {
+       "ci95": 1.346912368,
+       "mean": 3.114964027
+      },
+      "ttft_p50_s": {
+       "ci95": 0.4590882915,
+       "mean": 1.207774855
+      },
+      "ttft_p99_s": {
+       "ci95": 7.444868203,
+       "mean": 18.50367317
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.005978113137,
+       "mean": 0.9972882908
+      },
+      "iterations": {
+       "ci95": 6201.097866,
+       "mean": 52656.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.0087298955,
+       "mean": 0.8853296903
+      },
+      "kv_utilization": {
+       "ci95": 0.01901770882,
+       "mean": 0.2482147126
+      },
+      "latency_mean_s": {
+       "ci95": 293.6709704,
+       "mean": 1542.70796
+      },
+      "mean_batch": {
+       "ci95": 0.6463693107,
+       "mean": 5.142050908
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 3.9546765,
+       "mean": 15.19990689
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01936026121,
+       "mean": 0.1757729879
+      },
+      "throughput_tok_s": {
+       "ci95": 8.13527103,
+       "mean": 35.65862378
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0007566435038,
+       "mean": 0.07142373726
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0005449086547,
+       "mean": 0.07847709239
+      },
+      "ttft_mean_s": {
+       "ci95": 293.5089032,
+       "mean": 1528.231066
+      },
+      "ttft_p50_s": {
+       "ci95": 278.7918325,
+       "mean": 1450.777504
+      },
+      "ttft_p99_s": {
+       "ci95": 605.7926458,
+       "mean": 3220.758483
+      }
+     }
+    },
+    "0.5": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.01319237096,
+       "mean": 0.9885916454
+      },
+      "iterations": {
+       "ci95": 3444.196432,
+       "mean": 21404.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.1398390547,
+       "mean": 0.534319651
+      },
+      "kv_utilization": {
+       "ci95": 0.000484334684,
+       "mean": 0.9941024302
+      },
+      "latency_mean_s": {
+       "ci95": 8.40486522,
+       "mean": 26.84580271
+      },
+      "mean_batch": {
+       "ci95": 2.927690003,
+       "mean": 11.6916887
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.04582162798,
+       "mean": 0.1580883155
+      },
+      "preemptions": {
+       "ci95": 14.29291927,
+       "mean": 12.5
+      },
+      "throughput_req_s": {
+       "ci95": 0.002021672594,
+       "mean": 0.4929723737
+      },
+      "throughput_tok_s": {
+       "ci95": 20.60314922,
+       "mean": 100.1825577
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01819446158,
+       "mean": 0.1116044302
+      },
+      "tpot_p99_s": {
+       "ci95": 0.05809348465,
+       "mean": 0.2472222879
+      },
+      "ttft_mean_s": {
+       "ci95": 3.222680459,
+       "mean": 4.696148616
+      },
+      "ttft_p50_s": {
+       "ci95": 1.190448008,
+       "mean": 1.884543533
+      },
+      "ttft_p99_s": {
+       "ci95": 12.70824215,
+       "mean": 25.25248549
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.01292795262,
+       "mean": 0.9895810939
+      },
+      "iterations": {
+       "ci95": 2898.161963,
+       "mean": 22498.5
+      },
+      "kv_occupancy": {
+       "ci95": 0.1401164444,
+       "mean": 0.7473531246
+      },
+      "kv_utilization": {
+       "ci95": 0.01997125231,
+       "mean": 0.5956323795
+      },
+      "latency_mean_s": {
+       "ci95": 20.88640319,
+       "mean": 40.18954383
+      },
+      "mean_batch": {
+       "ci95": 1.885699485,
+       "mean": 9.929659453
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.1667404643,
+       "mean": 0.2962079136
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01005749004,
+       "mean": 0.4848842146
+      },
+      "throughput_tok_s": {
+       "ci95": 19.34882444,
+       "mean": 98.25187874
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01125705851,
+       "mean": 0.09543492017
+      },
+      "tpot_p99_s": {
+       "ci95": 0.03956224002,
+       "mean": 0.1796182424
+      },
+      "ttft_mean_s": {
+       "ci95": 17.64802942,
+       "mean": 20.98721306
+      },
+      "ttft_p50_s": {
+       "ci95": 12.41733372,
+       "mean": 12.52830004
+      },
+      "ttft_p99_s": {
+       "ci95": 41.8857126,
+       "mean": 63.68075209
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.003620156686,
+       "mean": 0.9984111812
+      },
+      "iterations": {
+       "ci95": 6267.053181,
+       "mean": 52572.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.00867430719,
+       "mean": 0.8873773204
+      },
+      "kv_utilization": {
+       "ci95": 0.01931465578,
+       "mean": 0.2479357564
+      },
+      "latency_mean_s": {
+       "ci95": 303.6125895,
+       "mean": 1797.489704
+      },
+      "mean_batch": {
+       "ci95": 0.6600875005,
+       "mean": 5.14965478
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 4.382346628,
+       "mean": 17.7234455
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0194930945,
+       "mean": 0.1759494842
+      },
+      "throughput_tok_s": {
+       "ci95": 8.247921819,
+       "mean": 35.7241117
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0007508476001,
+       "mean": 0.07147831868
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0005448977676,
+       "mean": 0.0784771082
+      },
+      "ttft_mean_s": {
+       "ci95": 303.6061861,
+       "mean": 1782.999053
+      },
+      "ttft_p50_s": {
+       "ci95": 289.2021116,
+       "mean": 1709.190254
+      },
+      "ttft_p99_s": {
+       "ci95": 614.8740838,
+       "mean": 3711.55892
+      }
+     }
+    },
+    "offline": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 1982.094406,
+       "mean": 9467.5
+      },
+      "kv_occupancy": {
+       "ci95": 0.004993924668,
+       "mean": 0.9521725477
+      },
+      "kv_utilization": {
+       "ci95": 0.0004679571943,
+       "mean": 0.9937781371
+      },
+      "latency_mean_s": {
+       "ci95": 100.08788,
+       "mean": 779.1161366
+      },
+      "mean_batch": {
+       "ci95": 1.784276324,
+       "mean": 22.22314982
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.213751534,
+       "mean": 7.449090727
+      },
+      "preemptions": {
+       "ci95": 20.77233819,
+       "mean": 51.25
+      },
+      "throughput_req_s": {
+       "ci95": 0.1070257615,
+       "mean": 0.6637935854
+      },
+      "throughput_tok_s": {
+       "ci95": 22.61948363,
+       "mean": 131.922071
+      },
+      "tpot_mean_s": {
+       "ci95": 0.02449948075,
+       "mean": 0.1636372147
+      },
+      "tpot_p99_s": {
+       "ci95": 0.04264224,
+       "mean": 0.2679004833
+      },
+      "ttft_mean_s": {
+       "ci95": 97.38933182,
+       "mean": 747.2821445
+      },
+      "ttft_p50_s": {
+       "ci95": 97.7112195,
+       "mean": 741.5147399
+      },
+      "ttft_p99_s": {
+       "ci95": 199.9166456,
+       "mean": 1506.050114
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 3102.208969,
+       "mean": 15819.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.004329099772,
+       "mean": 0.9530909186
+      },
+      "kv_utilization": {
+       "ci95": 0.02012840916,
+       "mean": 0.5903500884
+      },
+      "latency_mean_s": {
+       "ci95": 111.7177139,
+       "mean": 883.4764247
+      },
+      "mean_batch": {
+       "ci95": 0.6022283102,
+       "mean": 12.87359601
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.236969177,
+       "mean": 8.489609815
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0877104959,
+       "mean": 0.5795028665
+      },
+      "throughput_tok_s": {
+       "ci95": 17.99900314,
+       "mean": 114.9103237
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01366062185,
+       "mean": 0.1074424493
+      },
+      "tpot_p99_s": {
+       "ci95": 0.03277362478,
+       "mean": 0.175622093
+      },
+      "ttft_mean_s": {
+       "ci95": 109.2737908,
+       "mean": 862.1373393
+      },
+      "ttft_p50_s": {
+       "ci95": 109.2779976,
+       "mean": 857.2152493
+      },
+      "ttft_p99_s": {
+       "ci95": 221.8062964,
+       "mean": 1730.040948
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 6245.871164,
+       "mean": 51936.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.01153892566,
+       "mean": 0.8959827425
+      },
+      "kv_utilization": {
+       "ci95": 0.01933514629,
+       "mean": 0.2473094732
+      },
+      "latency_mean_s": {
+       "ci95": 289.0587971,
+       "mean": 2810.42521
+      },
+      "mean_batch": {
+       "ci95": 0.7008384163,
+       "mean": 5.196520979
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 5.545457642,
+       "mean": 27.6633733
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01968111913,
+       "mean": 0.1766145848
+      },
+      "throughput_tok_s": {
+       "ci95": 8.433867765,
+       "mean": 35.89816373
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0006009898406,
+       "mean": 0.07175114734
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0005464909822,
+       "mean": 0.07840178096
+      },
+      "ttft_mean_s": {
+       "ci95": 289.164005,
+       "mean": 2795.885331
+      },
+      "ttft_p50_s": {
+       "ci95": 266.3004432,
+       "mean": 2739.953099
+      },
+      "ttft_p99_s": {
+       "ci95": 620.8579202,
+       "mean": 5669.869838
+      }
+     }
+    }
+   }
+  },
+  "l4": {
+   "code": {
+    "0.2": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.02383284846,
+       "mean": 0.2335081965
+      },
+      "iterations": {
+       "ci95": 1867.681829,
+       "mean": 10368.125
+      },
+      "kv_occupancy": {
+       "ci95": 0.08176186282,
+       "mean": 0.2444157539
+      },
+      "kv_utilization": {
+       "ci95": 0.0002240218657,
+       "mean": 0.9968444016
+      },
+      "latency_mean_s": {
+       "ci95": 3.879525536,
+       "mean": 9.560392029
+      },
+      "mean_batch": {
+       "ci95": 2.018917066,
+       "mean": 5.717300965
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.2597070902,
+       "mean": 0.5760835967
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.000590619429,
+       "mean": 0.1993860881
+      },
+      "throughput_tok_s": {
+       "ci95": 0.2313574184,
+       "mean": 5.520865473
+      },
+      "tpot_mean_s": {
+       "ci95": 0.06812253912,
+       "mean": 0.2582336068
+      },
+      "tpot_p99_s": {
+       "ci95": 0.1736617654,
+       "mean": 1.272086848
+      },
+      "ttft_mean_s": {
+       "ci95": 2.713290253,
+       "mean": 4.307676326
+      },
+      "ttft_p50_s": {
+       "ci95": 1.162443846,
+       "mean": 1.682160442
+      },
+      "ttft_p99_s": {
+       "ci95": 16.99383074,
+       "mean": 25.87140608
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.02312902978,
+       "mean": 0.2345051436
+      },
+      "iterations": {
+       "ci95": 1781.349615,
+       "mean": 10503.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.08897403041,
+       "mean": 0.3406053861
+      },
+      "kv_utilization": {
+       "ci95": 0.01901461583,
+       "mean": 0.56117312
+      },
+      "latency_mean_s": {
+       "ci95": 3.96373531,
+       "mean": 9.337384627
+      },
+      "mean_batch": {
+       "ci95": 1.200436434,
+       "mean": 4.388172897
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.2811293992,
+       "mean": 0.5797647673
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0006403667822,
+       "mean": 0.1993567925
+      },
+      "throughput_tok_s": {
+       "ci95": 0.2313659351,
+       "mean": 5.520048521
+      },
+      "tpot_mean_s": {
+       "ci95": 0.03139825038,
+       "mean": 0.18182816
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0924117052,
+       "mean": 0.7717875817
+      },
+      "ttft_mean_s": {
+       "ci95": 3.376448112,
+       "mean": 5.23912837
+      },
+      "ttft_p50_s": {
+       "ci95": 1.114032211,
+       "mean": 1.71603498
+      },
+      "ttft_p99_s": {
+       "ci95": 20.88383004,
+       "mean": 32.04506697
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.01873965577,
+       "mean": 0.4776504683
+      },
+      "iterations": {
+       "ci95": 972.5035734,
+       "mean": 13602.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.07086343687,
+       "mean": 0.8170293279
+      },
+      "kv_utilization": {
+       "ci95": 0.01537877643,
+       "mean": 0.2576193189
+      },
+      "latency_mean_s": {
+       "ci95": 118.9455223,
+       "mean": 195.5315118
+      },
+      "mean_batch": {
+       "ci95": 0.4007659886,
+       "mean": 5.335254114
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 9.514310886,
+       "mean": 15.38422017
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.003276815719,
+       "mean": 0.1960360131
+      },
+      "throughput_tok_s": {
+       "ci95": 0.2158302868,
+       "mean": 5.426615117
+      },
+      "tpot_mean_s": {
+       "ci95": 0.002141098753,
+       "mean": 0.0875017712
+      },
+      "tpot_p99_s": {
+       "ci95": 0.000105100585,
+       "mean": 0.09379434052
+      },
+      "ttft_mean_s": {
+       "ci95": 118.8594485,
+       "mean": 193.1938239
+      },
+      "ttft_p50_s": {
+       "ci95": 131.043278,
+       "mean": 169.7350895
+      },
+      "ttft_p99_s": {
+       "ci95": 206.0178547,
+       "mean": 492.0278792
+      }
+     }
+    },
+    "0.4": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.02889430999,
+       "mean": 0.3484785208
+      },
+      "iterations": {
+       "ci95": 1040.209118,
+       "mean": 5782.625
+      },
+      "kv_occupancy": {
+       "ci95": 0.09248475531,
+       "mean": 0.4393596429
+      },
+      "kv_utilization": {
+       "ci95": 0.000311622775,
+       "mean": 0.9967203614
+      },
+      "latency_mean_s": {
+       "ci95": 6.923145128,
+       "mean": 19.7987802
+      },
+      "mean_batch": {
+       "ci95": 2.54057057,
+       "mean": 10.58869462
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.499646691,
+       "mean": 1.312898742
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.003174365546,
+       "mean": 0.3956156965
+      },
+      "throughput_tok_s": {
+       "ci95": 0.4347897743,
+       "mean": 10.95270581
+      },
+      "tpot_mean_s": {
+       "ci95": 0.066619319,
+       "mean": 0.3748153741
+      },
+      "tpot_p99_s": {
+       "ci95": 0.07893516777,
+       "mean": 1.362491489
+      },
+      "ttft_mean_s": {
+       "ci95": 5.658612665,
+       "mean": 12.11351482
+      },
+      "ttft_p50_s": {
+       "ci95": 2.57941444,
+       "mean": 4.09241906
+      },
+      "ttft_p99_s": {
+       "ci95": 26.69875663,
+       "mean": 61.45351352
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.02796446075,
+       "mean": 0.3517918744
+      },
+      "iterations": {
+       "ci95": 981.6762367,
+       "mean": 6021.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.08771201946,
+       "mean": 0.5643645314
+      },
+      "kv_utilization": {
+       "ci95": 0.02175356764,
+       "mean": 0.5527953246
+      },
+      "latency_mean_s": {
+       "ci95": 7.292066783,
+       "mean": 19.83772314
+      },
+      "mean_batch": {
+       "ci95": 1.270196692,
+       "mean": 7.395375443
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.5563164613,
+       "mean": 1.370021666
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.003406202107,
+       "mean": 0.395459214
+      },
+      "throughput_tok_s": {
+       "ci95": 0.4356733845,
+       "mean": 10.94835334
+      },
+      "tpot_mean_s": {
+       "ci95": 0.02469824638,
+       "mean": 0.2382909476
+      },
+      "tpot_p99_s": {
+       "ci95": 0.04608083691,
+       "mean": 0.7581690124
+      },
+      "ttft_mean_s": {
+       "ci95": 6.742300404,
+       "mean": 14.36015068
+      },
+      "ttft_p50_s": {
+       "ci95": 3.093469987,
+       "mean": 4.744639129
+      },
+      "ttft_p99_s": {
+       "ci95": 31.01023347,
+       "mean": 72.35515948
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.03130508926,
+       "mean": 0.838112703
+      },
+      "iterations": {
+       "ci95": 881.5543734,
+       "mean": 12511.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.01201468118,
+       "mean": 0.8964490669
+      },
+      "kv_utilization": {
+       "ci95": 0.01087315278,
+       "mean": 0.2544257624
+      },
+      "latency_mean_s": {
+       "ci95": 184.8424536,
+       "mean": 408.9102575
+      },
+      "mean_batch": {
+       "ci95": 0.1824974272,
+       "mean": 5.808805371
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 14.87841776,
+       "mean": 32.41068208
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01877878583,
+       "mean": 0.3411018646
+      },
+      "throughput_tok_s": {
+       "ci95": 0.7028734302,
+       "mean": 9.448257404
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0002430639838,
+       "mean": 0.09010243243
+      },
+      "tpot_p99_s": {
+       "ci95": 5.879379275e-05,
+       "mean": 0.09383701436
+      },
+      "ttft_mean_s": {
+       "ci95": 184.787367,
+       "mean": 406.508552
+      },
+      "ttft_p50_s": {
+       "ci95": 186.2405434,
+       "mean": 401.861487
+      },
+      "ttft_p99_s": {
+       "ci95": 353.6584636,
+       "mean": 849.3535077
+      }
+     }
+    },
+    "0.6": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.03289751948,
+       "mean": 0.4477653436
+      },
+      "iterations": {
+       "ci95": 722.9589625,
+       "mean": 3892.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.080407962,
+       "mean": 0.616478121
+      },
+      "kv_utilization": {
+       "ci95": 0.0002954745145,
+       "mean": 0.9965764914
+      },
+      "latency_mean_s": {
+       "ci95": 13.33189105,
+       "mean": 33.33200412
+      },
+      "mean_batch": {
+       "ci95": 2.626103187,
+       "mean": 15.47683494
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.000127103,
+       "mean": 2.295330397
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.007440097666,
+       "mean": 0.5880555477
+      },
+      "throughput_tok_s": {
+       "ci95": 0.6226266971,
+       "mean": 16.27831414
+      },
+      "tpot_mean_s": {
+       "ci95": 0.04134253098,
+       "mean": 0.4718224687
+      },
+      "tpot_p99_s": {
+       "ci95": 0.1238654079,
+       "mean": 1.387107868
+      },
+      "ttft_mean_s": {
+       "ci95": 12.43364656,
+       "mean": 23.33038242
+      },
+      "ttft_p50_s": {
+       "ci95": 12.65160554,
+       "mean": 16.89052424
+      },
+      "ttft_p99_s": {
+       "ci95": 34.58579738,
+       "mean": 85.96828379
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.03023767421,
+       "mean": 0.4580455282
+      },
+      "iterations": {
+       "ci95": 632.4076538,
+       "mean": 4309.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.05817581082,
+       "mean": 0.7247393358
+      },
+      "kv_utilization": {
+       "ci95": 0.02024883859,
+       "mean": 0.5451670508
+      },
+      "latency_mean_s": {
+       "ci95": 17.30690876,
+       "mean": 35.91530836
+      },
+      "mean_batch": {
+       "ci95": 1.014047793,
+       "mean": 9.65218261
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.355107098,
+       "mean": 2.599808744
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.008004929644,
+       "mean": 0.5876132175
+      },
+      "throughput_tok_s": {
+       "ci95": 0.6236920822,
+       "mean": 16.2658766
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01217789878,
+       "mean": 0.2704452496
+      },
+      "tpot_p99_s": {
+       "ci95": 0.05875553361,
+       "mean": 0.7402161896
+      },
+      "ttft_mean_s": {
+       "ci95": 16.97554535,
+       "mean": 29.48514348
+      },
+      "ttft_p50_s": {
+       "ci95": 17.06323711,
+       "mean": 22.24782886
+      },
+      "ttft_p99_s": {
+       "ci95": 40.29883945,
+       "mean": 99.17816345
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.04570917919,
+       "mean": 0.9581880595
+      },
+      "iterations": {
+       "ci95": 958.6689739,
+       "mean": 12369.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.01234977043,
+       "mean": 0.9059097181
+      },
+      "kv_utilization": {
+       "ci95": 0.01078855957,
+       "mean": 0.2544797926
+      },
+      "latency_mean_s": {
+       "ci95": 178.6583662,
+       "mean": 580.8704966
+      },
+      "mean_batch": {
+       "ci95": 0.209677233,
+       "mean": 5.878442507
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 14.65076087,
+       "mean": 46.20260616
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.03012574089,
+       "mean": 0.3903669629
+      },
+      "throughput_tok_s": {
+       "ci95": 0.8928216937,
+       "mean": 10.80240101
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0003352297543,
+       "mean": 0.09045906313
+      },
+      "tpot_p99_s": {
+       "ci95": 6.858890902e-05,
+       "mean": 0.09382712491
+      },
+      "ttft_mean_s": {
+       "ci95": 178.6097275,
+       "mean": 578.4606697
+      },
+      "ttft_p50_s": {
+       "ci95": 177.2149433,
+       "mean": 564.0835543
+      },
+      "ttft_p99_s": {
+       "ci95": 342.5235777,
+       "mean": 1122.988816
+      }
+     }
+    },
+    "0.8": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.0354278952,
+       "mean": 0.5519196529
+      },
+      "iterations": {
+       "ci95": 558.4276358,
+       "mean": 3093.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.05751847657,
+       "mean": 0.7244264504
+      },
+      "kv_utilization": {
+       "ci95": 0.0002859628707,
+       "mean": 0.9965210349
+      },
+      "latency_mean_s": {
+       "ci95": 22.38033929,
+       "mean": 50.22319045
+      },
+      "mean_batch": {
+       "ci95": 2.311133427,
+       "mean": 18.42083373
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.743383647,
+       "mean": 3.566154384
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01378240716,
+       "mean": 0.7759704243
+      },
+      "throughput_tok_s": {
+       "ci95": 0.7797885904,
+       "mean": 21.4761155
+      },
+      "tpot_mean_s": {
+       "ci95": 0.03292434238,
+       "mean": 0.5174766028
+      },
+      "tpot_p99_s": {
+       "ci95": 0.1394337799,
+       "mean": 1.318413793
+      },
+      "ttft_mean_s": {
+       "ci95": 21.84660488,
+       "mean": 38.95054119
+      },
+      "ttft_p50_s": {
+       "ci95": 26.86487315,
+       "mean": 35.72727455
+      },
+      "ttft_p99_s": {
+       "ci95": 37.62796243,
+       "mean": 104.4511775
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.03163245672,
+       "mean": 0.5698348586
+      },
+      "iterations": {
+       "ci95": 487.911508,
+       "mean": 3642.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.04124191835,
+       "mean": 0.8043924497
+      },
+      "kv_utilization": {
+       "ci95": 0.01971429289,
+       "mean": 0.542184121
+      },
+      "latency_mean_s": {
+       "ci95": 27.71599075,
+       "mean": 55.36396725
+      },
+      "mean_batch": {
+       "ci95": 0.8332748515,
+       "mean": 10.79510171
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.20169226,
+       "mean": 4.106993538
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0141431969,
+       "mean": 0.7740344269
+      },
+      "throughput_tok_s": {
+       "ci95": 0.7777732382,
+       "mean": 21.42223257
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01010732442,
+       "mean": 0.2822552754
+      },
+      "tpot_p99_s": {
+       "ci95": 0.04093523761,
+       "mean": 0.6971957696
+      },
+      "ttft_mean_s": {
+       "ci95": 27.53835937,
+       "mean": 48.49089899
+      },
+      "ttft_p50_s": {
+       "ci95": 33.48232312,
+       "mean": 45.24111519
+      },
+      "ttft_p99_s": {
+       "ci95": 42.01273284,
+       "mean": 120.8030655
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.03418761268,
+       "mean": 0.9742597243
+      },
+      "iterations": {
+       "ci95": 970.5664813,
+       "mean": 12367.875
+      },
+      "kv_occupancy": {
+       "ci95": 0.01218917589,
+       "mean": 0.9091840261
+      },
+      "kv_utilization": {
+       "ci95": 0.01025558405,
+       "mean": 0.2538130398
+      },
+      "latency_mean_s": {
+       "ci95": 137.2184613,
+       "mean": 729.1911781
+      },
+      "mean_batch": {
+       "ci95": 0.2137309927,
+       "mean": 5.891083643
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 11.58028957,
+       "mean": 58.0554474
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.02547853087,
+       "mean": 0.3959110401
+      },
+      "throughput_tok_s": {
+       "ci95": 0.7643520642,
+       "mean": 10.95494188
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0003060713574,
+       "mean": 0.09057894639
+      },
+      "tpot_p99_s": {
+       "ci95": 6.063343728e-05,
+       "mean": 0.09385269419
+      },
+      "ttft_mean_s": {
+       "ci95": 137.1685443,
+       "mean": 726.7783695
+      },
+      "ttft_p50_s": {
+       "ci95": 149.39912,
+       "mean": 717.610132
+      },
+      "ttft_p99_s": {
+       "ci95": 250.7772103,
+       "mean": 1387.826114
+      }
+     }
+    },
+    "1": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.02908960216,
+       "mean": 0.647652632
+      },
+      "iterations": {
+       "ci95": 302.7982036,
+       "mean": 2622.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.03008681755,
+       "mean": 0.7778793017
+      },
+      "kv_utilization": {
+       "ci95": 0.0002765324401,
+       "mean": 0.9964887479
+      },
+      "latency_mean_s": {
+       "ci95": 29.35815426,
+       "mean": 65.04220472
+      },
+      "mean_batch": {
+       "ci95": 1.788157382,
+       "mean": 19.91268425
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.318922798,
+       "mean": 4.709731765
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01756428332,
+       "mean": 0.9512563298
+      },
+      "throughput_tok_s": {
+       "ci95": 1.084091331,
+       "mean": 26.33357458
+      },
+      "tpot_mean_s": {
+       "ci95": 0.03105628922,
+       "mean": 0.5266922312
+      },
+      "tpot_p99_s": {
+       "ci95": 0.1376413548,
+       "mean": 1.313614687
+      },
+      "ttft_mean_s": {
+       "ci95": 28.99666604,
+       "mean": 53.26632064
+      },
+      "ttft_p50_s": {
+       "ci95": 34.80668912,
+       "mean": 50.58326154
+      },
+      "ttft_p99_s": {
+       "ci95": 41.25302063,
+       "mean": 124.5099463
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.02697180266,
+       "mean": 0.6688803738
+      },
+      "iterations": {
+       "ci95": 302.8368024,
+       "mean": 3162.5
+      },
+      "kv_occupancy": {
+       "ci95": 0.02295482916,
+       "mean": 0.8522577611
+      },
+      "kv_utilization": {
+       "ci95": 0.01990797928,
+       "mean": 0.5403296455
+      },
+      "latency_mean_s": {
+       "ci95": 34.86450768,
+       "mean": 71.24732685
+      },
+      "mean_batch": {
+       "ci95": 0.6458287272,
+       "mean": 11.51123355
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.791713491,
+       "mean": 5.350144424
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01945196384,
+       "mean": 0.9486564783
+      },
+      "throughput_tok_s": {
+       "ci95": 1.087303024,
+       "mean": 26.2605109
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01169586943,
+       "mean": 0.2796842132
+      },
+      "tpot_p99_s": {
+       "ci95": 0.04666046959,
+       "mean": 0.6828477981
+      },
+      "ttft_mean_s": {
+       "ci95": 34.8099505,
+       "mean": 64.18808339
+      },
+      "ttft_p50_s": {
+       "ci95": 41.77376446,
+       "mean": 62.77119789
+      },
+      "ttft_p99_s": {
+       "ci95": 50.90188072,
+       "mean": 146.2824652
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.02517827744,
+       "mean": 0.9821571487
+      },
+      "iterations": {
+       "ci95": 978.5679859,
+       "mean": 12337.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.01134300782,
+       "mean": 0.909496725
+      },
+      "kv_utilization": {
+       "ci95": 0.01075784093,
+       "mean": 0.2540011212
+      },
+      "latency_mean_s": {
+       "ci95": 113.5822983,
+       "mean": 817.9409182
+      },
+      "mean_batch": {
+       "ci95": 0.2130467543,
+       "mean": 5.899825341
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 9.852343352,
+       "mean": 65.1453809
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.02249636411,
+       "mean": 0.3992295651
+      },
+      "throughput_tok_s": {
+       "ci95": 0.6869783351,
+       "mean": 11.04671358
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0002557926583,
+       "mean": 0.09060595087
+      },
+      "tpot_p99_s": {
+       "ci95": 5.950558596e-05,
+       "mean": 0.09385392299
+      },
+      "ttft_mean_s": {
+       "ci95": 113.5299986,
+       "mean": 815.527529
+      },
+      "ttft_p50_s": {
+       "ci95": 128.8971272,
+       "mean": 793.6954054
+      },
+      "ttft_p99_s": {
+       "ci95": 204.5821653,
+       "mean": 1560.50192
+      }
+     }
+    },
+    "offline": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 257.86989,
+       "mean": 1714.625
+      },
+      "kv_occupancy": {
+       "ci95": 0.02996249339,
+       "mean": 0.8957538329
+      },
+      "kv_utilization": {
+       "ci95": 0.0002837949384,
+       "mean": 0.9963930881
+      },
+      "latency_mean_s": {
+       "ci95": 13.29404133,
+       "mean": 301.0506103
+      },
+      "mean_batch": {
+       "ci95": 1.434495853,
+       "mean": 23.41746678
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 1.00753283,
+       "mean": 23.44881575
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.04583205245,
+       "mean": 1.610636967
+      },
+      "throughput_tok_s": {
+       "ci95": 2.551278536,
+       "mean": 44.62041327
+      },
+      "tpot_mean_s": {
+       "ci95": 0.02382577588,
+       "mean": 0.5093482281
+      },
+      "tpot_p99_s": {
+       "ci95": 0.03230478051,
+       "mean": 1.051531955
+      },
+      "ttft_mean_s": {
+       "ci95": 13.57156783,
+       "mean": 288.1775372
+      },
+      "ttft_p50_s": {
+       "ci95": 14.19917594,
+       "mean": 288.5674452
+      },
+      "ttft_p99_s": {
+       "ci95": 26.61972729,
+       "mean": 571.9153247
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 211.3652501,
+       "mean": 2523.5
+      },
+      "kv_occupancy": {
+       "ci95": 0.02007782939,
+       "mean": 0.9226226238
+      },
+      "kv_utilization": {
+       "ci95": 0.02094544639,
+       "mean": 0.53980382
+      },
+      "latency_mean_s": {
+       "ci95": 13.10753227,
+       "mean": 321.378301
+      },
+      "mean_batch": {
+       "ci95": 0.4913741178,
+       "mean": 12.51768489
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.9949027958,
+       "mean": 25.29937883
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.04758485047,
+       "mean": 1.511224055
+      },
+      "throughput_tok_s": {
+       "ci95": 2.438983879,
+       "mean": 41.86227281
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01028560589,
+       "mean": 0.2759250995
+      },
+      "tpot_p99_s": {
+       "ci95": 0.03251373398,
+       "mean": 0.6179157463
+      },
+      "ttft_mean_s": {
+       "ci95": 13.14453717,
+       "mean": 314.0561454
+      },
+      "ttft_p50_s": {
+       "ci95": 15.03368934,
+       "mean": 314.3608363
+      },
+      "ttft_p99_s": {
+       "ci95": 26.68114528,
+       "mean": 624.3703967
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 945.5332671,
+       "mean": 12264.625
+      },
+      "kv_occupancy": {
+       "ci95": 0.008840369174,
+       "mean": 0.9153578264
+      },
+      "kv_utilization": {
+       "ci95": 0.01037563334,
+       "mean": 0.2539617253
+      },
+      "latency_mean_s": {
+       "ci95": 35.12090124,
+       "mean": 1218.079788
+      },
+      "mean_batch": {
+       "ci95": 0.1969767017,
+       "mean": 5.937505305
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 4.046921146,
+       "mean": 97.1151223
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01353427226,
+       "mean": 0.4061471566
+      },
+      "throughput_tok_s": {
+       "ci95": 0.5404912876,
+       "mean": 11.242147
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0002625554331,
+       "mean": 0.09079629237
+      },
+      "tpot_p99_s": {
+       "ci95": 6.255730364e-05,
+       "mean": 0.09385726532
+      },
+      "ttft_mean_s": {
+       "ci95": 35.12839533,
+       "mean": 1215.661497
+      },
+      "ttft_p50_s": {
+       "ci95": 41.999007,
+       "mean": 1185.246239
+      },
+      "ttft_p99_s": {
+       "ci95": 86.63576054,
+       "mean": 2439.557832
+      }
+     }
+    }
+   },
+   "conv": {
+    "0.25": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.02936254133,
+       "mean": 0.9485720713
+      },
+      "iterations": {
+       "ci95": 1809.565412,
+       "mean": 53665.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.01716702724,
+       "mean": 0.08844918021
+      },
+      "kv_utilization": {
+       "ci95": 0.0004821334812,
+       "mean": 0.9939337409
+      },
+      "latency_mean_s": {
+       "ci95": 3.069575988,
+       "mean": 14.86656087
+      },
+      "mean_batch": {
+       "ci95": 0.7327877726,
+       "mean": 3.86926007
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.002008590638,
+       "mean": 0.07493122341
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0004916737603,
+       "mean": 0.2489101675
+      },
+      "throughput_tok_s": {
+       "ci95": 10.45335014,
+       "mean": 50.59482257
+      },
+      "tpot_mean_s": {
+       "ci95": 0.001071030298,
+       "mean": 0.07186360346
+      },
+      "tpot_p99_s": {
+       "ci95": 0.006476862887,
+       "mean": 0.09274286135
+      },
+      "ttft_mean_s": {
+       "ci95": 0.04802240885,
+       "mean": 0.338793158
+      },
+      "ttft_p50_s": {
+       "ci95": 0.03884487084,
+       "mean": 0.2532315799
+      },
+      "ttft_p99_s": {
+       "ci95": 0.1550761749,
+       "mean": 1.26689099
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.02936254133,
+       "mean": 0.9485720713
+      },
+      "iterations": {
+       "ci95": 1809.565412,
+       "mean": 53665.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.02673082097,
+       "mean": 0.1480740766
+      },
+      "kv_utilization": {
+       "ci95": 0.02069854474,
+       "mean": 0.5916776915
+      },
+      "latency_mean_s": {
+       "ci95": 3.069575988,
+       "mean": 14.86656087
+      },
+      "mean_batch": {
+       "ci95": 0.7327877726,
+       "mean": 3.86926007
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.002008590638,
+       "mean": 0.07493122341
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.0004916737603,
+       "mean": 0.2489101675
+      },
+      "throughput_tok_s": {
+       "ci95": 10.45335014,
+       "mean": 50.59482257
+      },
+      "tpot_mean_s": {
+       "ci95": 0.001071030298,
+       "mean": 0.07186360346
+      },
+      "tpot_p99_s": {
+       "ci95": 0.006476862887,
+       "mean": 0.09274286135
+      },
+      "ttft_mean_s": {
+       "ci95": 0.04802240885,
+       "mean": 0.338793158
+      },
+      "ttft_p50_s": {
+       "ci95": 0.03884487084,
+       "mean": 0.2532315799
+      },
+      "ttft_p99_s": {
+       "ci95": 0.1550761749,
+       "mean": 1.26689099
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.0136481255,
+       "mean": 0.9916154123
+      },
+      "iterations": {
+       "ci95": 1907.714747,
+       "mean": 42504.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.112328451,
+       "mean": 0.7538762831
+      },
+      "kv_utilization": {
+       "ci95": 0.0185716592,
+       "mean": 0.1789111025
+      },
+      "latency_mean_s": {
+       "ci95": 80.23311526,
+       "mean": 156.1274268
+      },
+      "mean_batch": {
+       "ci95": 0.8037734216,
+       "mean": 6.006110256
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.8302754181,
+       "mean": 1.467505573
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.01025876427,
+       "mean": 0.2293019867
+      },
+      "throughput_tok_s": {
+       "ci95": 9.493393384,
+       "mean": 46.46371782
+      },
+      "tpot_mean_s": {
+       "ci95": 0.002720189682,
+       "mean": 0.08497127711
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0001728197398,
+       "mean": 0.09261135531
+      },
+      "ttft_mean_s": {
+       "ci95": 78.97771382,
+       "mean": 138.9322199
+      },
+      "ttft_p50_s": {
+       "ci95": 64.95631294,
+       "mean": 102.8547643
+      },
+      "ttft_p99_s": {
+       "ci95": 183.0150788,
+       "mean": 367.064766
+      }
+     }
+    },
+    "0.5": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.01152972202,
+       "mean": 0.9922216364
+      },
+      "iterations": {
+       "ci95": 794.3924354,
+       "mean": 25758.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.04152540056,
+       "mean": 0.1872431504
+      },
+      "kv_utilization": {
+       "ci95": 0.0004758104858,
+       "mean": 0.9939270457
+      },
+      "latency_mean_s": {
+       "ci95": 3.493930672,
+       "mean": 16.51969771
+      },
+      "mean_batch": {
+       "ci95": 1.764539488,
+       "mean": 8.190801712
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.003414039421,
+       "mean": 0.08323182628
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.001594440967,
+       "mean": 0.4937204242
+      },
+      "throughput_tok_s": {
+       "ci95": 20.80191239,
+       "mean": 100.3756125
+      },
+      "tpot_mean_s": {
+       "ci95": 0.002492137091,
+       "mean": 0.07989973701
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01224925618,
+       "mean": 0.1138093948
+      },
+      "ttft_mean_s": {
+       "ci95": 0.05780627022,
+       "mean": 0.374985987
+      },
+      "ttft_p50_s": {
+       "ci95": 0.03496689434,
+       "mean": 0.2704463618
+      },
+      "ttft_p99_s": {
+       "ci95": 0.2501325845,
+       "mean": 1.482066607
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.01152973913,
+       "mean": 0.9922217128
+      },
+      "iterations": {
+       "ci95": 794.3924354,
+       "mean": 25758.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.06526294603,
+       "mean": 0.3133518707
+      },
+      "kv_utilization": {
+       "ci95": 0.0204898958,
+       "mean": 0.5914365539
+      },
+      "latency_mean_s": {
+       "ci95": 3.49403781,
+       "mean": 16.51980518
+      },
+      "mean_batch": {
+       "ci95": 1.764474239,
+       "mean": 8.190723264
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.003414143119,
+       "mean": 0.08323191076
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.001594324328,
+       "mean": 0.4937203655
+      },
+      "throughput_tok_s": {
+       "ci95": 20.80189975,
+       "mean": 100.375598
+      },
+      "tpot_mean_s": {
+       "ci95": 0.002491831451,
+       "mean": 0.0798988232
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01225488452,
+       "mean": 0.1138168819
+      },
+      "ttft_mean_s": {
+       "ci95": 0.05773931019,
+       "mean": 0.3751464666
+      },
+      "ttft_p50_s": {
+       "ci95": 0.035001,
+       "mean": 0.2706204175
+      },
+      "ttft_p99_s": {
+       "ci95": 0.2501499461,
+       "mean": 1.482213263
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.004567854878,
+       "mean": 0.9980682534
+      },
+      "iterations": {
+       "ci95": 3975.754876,
+       "mean": 35857.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.02242245454,
+       "mean": 0.9015093182
+      },
+      "kv_utilization": {
+       "ci95": 0.02060733611,
+       "mean": 0.1740334834
+      },
+      "latency_mean_s": {
+       "ci95": 215.7113471,
+       "mean": 935.8881592
+      },
+      "mean_batch": {
+       "ci95": 1.021851153,
+       "mean": 7.170503891
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.663299025,
+       "mean": 9.179225064
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.03122844755,
+       "mean": 0.2546287572
+      },
+      "throughput_tok_s": {
+       "ci95": 11.52223316,
+       "mean": 51.50637822
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0009926098802,
+       "mean": 0.08835364584
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0002378334651,
+       "mean": 0.09257771998
+      },
+      "ttft_mean_s": {
+       "ci95": 215.1081295,
+       "mean": 918.0094414
+      },
+      "ttft_p50_s": {
+       "ci95": 203.6048626,
+       "mean": 854.7125496
+      },
+      "ttft_p99_s": {
+       "ci95": 431.8241066,
+       "mean": 1949.840009
+      }
+     }
+    },
+    "0.75": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.009169781883,
+       "mean": 0.9958823123
+      },
+      "iterations": {
+       "ci95": 737.0296827,
+       "mean": 15657.0
+      },
+      "kv_occupancy": {
+       "ci95": 0.07313108897,
+       "mean": 0.3125869839
+      },
+      "kv_utilization": {
+       "ci95": 0.0004803482426,
+       "mean": 0.9939211774
+      },
+      "latency_mean_s": {
+       "ci95": 4.088692155,
+       "mean": 18.61526065
+      },
+      "mean_batch": {
+       "ci95": 3.071980447,
+       "mean": 13.65944603
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.005506319759,
+       "mean": 0.09372301019
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.002462123142,
+       "mean": 0.7335625693
+      },
+      "throughput_tok_s": {
+       "ci95": 30.88935101,
+       "mean": 149.1354296
+      },
+      "tpot_mean_s": {
+       "ci95": 0.004573860622,
+       "mean": 0.09003335101
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01660794041,
+       "mean": 0.1375174053
+      },
+      "ttft_mean_s": {
+       "ci95": 0.07362590583,
+       "mean": 0.4202017347
+      },
+      "ttft_p50_s": {
+       "ci95": 0.03008367933,
+       "mean": 0.2914797527
+      },
+      "ttft_p99_s": {
+       "ci95": 0.3717450386,
+       "mean": 1.744656239
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.009169207963,
+       "mean": 0.9958825558
+      },
+      "iterations": {
+       "ci95": 743.434958,
+       "mean": 15646.125
+      },
+      "kv_occupancy": {
+       "ci95": 0.1137944466,
+       "mean": 0.521200863
+      },
+      "kv_utilization": {
+       "ci95": 0.02050771924,
+       "mean": 0.5913269566
+      },
+      "latency_mean_s": {
+       "ci95": 4.301766353,
+       "mean": 18.88331377
+      },
+      "mean_batch": {
+       "ci95": 3.046289003,
+       "mean": 13.62236578
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.007031054614,
+       "mean": 0.09632262458
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.002449651521,
+       "mean": 0.7335541442
+      },
+      "throughput_tok_s": {
+       "ci95": 30.88848621,
+       "mean": 149.1335383
+      },
+      "tpot_mean_s": {
+       "ci95": 0.004463812165,
+       "mean": 0.08968047726
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01525666067,
+       "mean": 0.1303848061
+      },
+      "ttft_mean_s": {
+       "ci95": 0.3404263616,
+       "mean": 0.7441229968
+      },
+      "ttft_p50_s": {
+       "ci95": 0.03471656243,
+       "mean": 0.3018507395
+      },
+      "ttft_p99_s": {
+       "ci95": 3.144818929,
+       "mean": 5.867041461
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.002136324217,
+       "mean": 0.9990965481
+      },
+      "iterations": {
+       "ci95": 4066.556811,
+       "mean": 35519.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.0155294996,
+       "mean": 0.9049044996
+      },
+      "kv_utilization": {
+       "ci95": 0.01991056254,
+       "mean": 0.1745315305
+      },
+      "latency_mean_s": {
+       "ci95": 223.9503659,
+       "mean": 1254.806334
+      },
+      "mean_batch": {
+       "ci95": 1.048471993,
+       "mean": 7.224255522
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 2.995382985,
+       "mean": 12.30216763
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.03193700327,
+       "mean": 0.2567458035
+      },
+      "throughput_tok_s": {
+       "ci95": 11.72309949,
+       "mean": 51.93309348
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0008329345565,
+       "mean": 0.08838451193
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0003893941587,
+       "mean": 0.09269142016
+      },
+      "ttft_mean_s": {
+       "ci95": 223.3560167,
+       "mean": 1236.922291
+      },
+      "ttft_p50_s": {
+       "ci95": 211.4531528,
+       "mean": 1181.983265
+      },
+      "ttft_p99_s": {
+       "ci95": 441.1514256,
+       "mean": 2580.550074
+      }
+     }
+    },
+    "1": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.00675652814,
+       "mean": 0.9971426631
+      },
+      "iterations": {
+       "ci95": 720.6512035,
+       "mean": 10567.125
+      },
+      "kv_occupancy": {
+       "ci95": 0.1156622255,
+       "mean": 0.4702343794
+      },
+      "kv_utilization": {
+       "ci95": 0.0004844068813,
+       "mean": 0.9939205967
+      },
+      "latency_mean_s": {
+       "ci95": 5.018279519,
+       "mean": 21.40523648
+      },
+      "mean_batch": {
+       "ci95": 4.814630777,
+       "mean": 20.54881843
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.009804116194,
+       "mean": 0.1086953117
+      },
+      "preemptions": {
+       "ci95": 1.258997863,
+       "mean": 1.375
+      },
+      "throughput_req_s": {
+       "ci95": 0.003863773865,
+       "mean": 0.9681592835
+      },
+      "throughput_tok_s": {
+       "ci95": 40.67207903,
+       "mean": 196.8099011
+      },
+      "tpot_mean_s": {
+       "ci95": 0.007732696145,
+       "mean": 0.1030067835
+      },
+      "tpot_p99_s": {
+       "ci95": 0.02465519358,
+       "mean": 0.1616078581
+      },
+      "ttft_mean_s": {
+       "ci95": 0.2269272061,
+       "mean": 0.625575395
+      },
+      "ttft_p50_s": {
+       "ci95": 0.03488962347,
+       "mean": 0.3229852787
+      },
+      "ttft_p99_s": {
+       "ci95": 3.058456356,
+       "mean": 4.348938294
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.006283017498,
+       "mean": 0.9973429108
+      },
+      "iterations": {
+       "ci95": 644.9003579,
+       "mean": 10841.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.1493132841,
+       "mean": 0.7430729155
+      },
+      "kv_utilization": {
+       "ci95": 0.02010607112,
+       "mean": 0.5903261891
+      },
+      "latency_mean_s": {
+       "ci95": 13.60390957,
+       "mean": 30.66024018
+      },
+      "mean_batch": {
+       "ci95": 3.961242834,
+       "mean": 19.45198853
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.09295799844,
+       "mean": 0.1957942591
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.02133931334,
+       "mean": 0.9494252276
+      },
+      "throughput_tok_s": {
+       "ci95": 37.37478992,
+       "mean": 192.2547736
+      },
+      "tpot_mean_s": {
+       "ci95": 0.006250500449,
+       "mean": 0.09947402836
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01903029235,
+       "mean": 0.1399016758
+      },
+      "ttft_mean_s": {
+       "ci95": 9.841990649,
+       "mean": 10.53113543
+      },
+      "ttft_p50_s": {
+       "ci95": 7.118452267,
+       "mean": 6.68247339
+      },
+      "ttft_p99_s": {
+       "ci95": 24.56447932,
+       "mean": 31.52293546
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.001343144394,
+       "mean": 0.999431984
+      },
+      "iterations": {
+       "ci95": 3974.058763,
+       "mean": 35490.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.01338714886,
+       "mean": 0.9087918624
+      },
+      "kv_utilization": {
+       "ci95": 0.02040790252,
+       "mean": 0.1739254133
+      },
+      "latency_mean_s": {
+       "ci95": 212.4249381,
+       "mean": 1426.687903
+      },
+      "mean_batch": {
+       "ci95": 1.05512065,
+       "mean": 7.232699962
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 3.123761423,
+       "mean": 13.99582809
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.03067686817,
+       "mean": 0.2562730251
+      },
+      "throughput_tok_s": {
+       "ci95": 11.84626894,
+       "mean": 51.90809629
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0008362296168,
+       "mean": 0.08848551922
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0001980943286,
+       "mean": 0.09261201408
+      },
+      "ttft_mean_s": {
+       "ci95": 211.9944059,
+       "mean": 1408.784531
+      },
+      "ttft_p50_s": {
+       "ci95": 199.6571243,
+       "mean": 1354.882397
+      },
+      "ttft_p99_s": {
+       "ci95": 429.8683184,
+       "mean": 2913.438251
+      }
+     }
+    },
+    "1.25": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.004878175683,
+       "mean": 0.9979370187
+      },
+      "iterations": {
+       "ci95": 671.8514384,
+       "mean": 7581.25
+      },
+      "kv_occupancy": {
+       "ci95": 0.1598397892,
+       "mean": 0.6594060283
+      },
+      "kv_utilization": {
+       "ci95": 0.0004623886853,
+       "mean": 0.9938920417
+      },
+      "latency_mean_s": {
+       "ci95": 9.25262683,
+       "mean": 28.32867239
+      },
+      "mean_batch": {
+       "ci95": 6.572060796,
+       "mean": 28.90046727
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.04654699661,
+       "mean": 0.1595610342
+      },
+      "preemptions": {
+       "ci95": 5.509407777,
+       "mean": 5.5
+      },
+      "throughput_req_s": {
+       "ci95": 0.02061674164,
+       "mean": 1.182336655
+      },
+      "throughput_tok_s": {
+       "ci95": 47.71630058,
+       "mean": 239.7555643
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01118247615,
+       "mean": 0.1184727768
+      },
+      "tpot_p99_s": {
+       "ci95": 0.02937454473,
+       "mean": 0.1763951868
+      },
+      "ttft_mean_s": {
+       "ci95": 4.175189513,
+       "mean": 4.332479285
+      },
+      "ttft_p50_s": {
+       "ci95": 2.065592988,
+       "mean": 1.594242232
+      },
+      "ttft_p99_s": {
+       "ci95": 14.22419681,
+       "mean": 18.38572864
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.003994351503,
+       "mean": 0.9983107881
+      },
+      "iterations": {
+       "ci95": 1107.511591,
+       "mean": 9281.625
+      },
+      "kv_occupancy": {
+       "ci95": 0.1000401608,
+       "mean": 0.8483149572
+      },
+      "kv_utilization": {
+       "ci95": 0.01990607818,
+       "mean": 0.5895432192
+      },
+      "latency_mean_s": {
+       "ci95": 45.61398036,
+       "mean": 77.14078651
+      },
+      "mean_batch": {
+       "ci95": 2.514428006,
+       "mean": 22.2290354
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.361662883,
+       "mean": 0.6066799639
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.09505031222,
+       "mean": 1.058472835
+      },
+      "throughput_tok_s": {
+       "ci95": 28.95554064,
+       "mean": 210.5585502
+      },
+      "tpot_mean_s": {
+       "ci95": 0.00781159358,
+       "mean": 0.1043620734
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01864024314,
+       "mean": 0.1399783466
+      },
+      "ttft_mean_s": {
+       "ci95": 41.94644879,
+       "mean": 56.16817385
+      },
+      "ttft_p50_s": {
+       "ci95": 41.24533581,
+       "mean": 50.95964613
+      },
+      "ttft_p99_s": {
+       "ci95": 85.75196694,
+       "mean": 123.008675
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.001035858646,
+       "mean": 0.9995619352
+      },
+      "iterations": {
+       "ci95": 3948.034244,
+       "mean": 35406.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.01250087546,
+       "mean": 0.9104049134
+      },
+      "kv_utilization": {
+       "ci95": 0.02047017181,
+       "mean": 0.1739500547
+      },
+      "latency_mean_s": {
+       "ci95": 212.5428122,
+       "mean": 1524.600894
+      },
+      "mean_batch": {
+       "ci95": 1.060381755,
+       "mean": 7.250469416
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 3.281844025,
+       "mean": 14.96497052
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.03063463974,
+       "mean": 0.2566187467
+      },
+      "throughput_tok_s": {
+       "ci95": 11.9046111,
+       "mean": 52.00045487
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0008027182715,
+       "mean": 0.08853997585
+      },
+      "tpot_p99_s": {
+       "ci95": 0.000198250635,
+       "mean": 0.09261241958
+      },
+      "ttft_mean_s": {
+       "ci95": 212.1807902,
+       "mean": 1506.69205
+      },
+      "ttft_p50_s": {
+       "ci95": 202.0013885,
+       "mean": 1455.116254
+      },
+      "ttft_p99_s": {
+       "ci95": 429.0903798,
+       "mean": 3105.875111
+      }
+     }
+    },
+    "offline": {
+     "paged": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 1021.561361,
+       "mean": 5020.375
+      },
+      "kv_occupancy": {
+       "ci95": 0.007182649461,
+       "mean": 0.9337086717
+      },
+      "kv_utilization": {
+       "ci95": 0.0004753927588,
+       "mean": 0.9937785966
+      },
+      "latency_mean_s": {
+       "ci95": 51.27638113,
+       "mean": 348.1723068
+      },
+      "mean_batch": {
+       "ci95": 3.253584391,
+       "mean": 42.140584
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.4579233022,
+       "mean": 3.244421662
+      },
+      "preemptions": {
+       "ci95": 10.32591,
+       "mean": 14.375
+      },
+      "throughput_req_s": {
+       "ci95": 0.259897922,
+       "mean": 1.482765479
+      },
+      "throughput_tok_s": {
+       "ci95": 43.00818412,
+       "mean": 292.1154512
+      },
+      "tpot_mean_s": {
+       "ci95": 0.01731073799,
+       "mean": 0.1452796447
+      },
+      "tpot_p99_s": {
+       "ci95": 0.02990644164,
+       "mean": 0.2143431351
+      },
+      "ttft_mean_s": {
+       "ci95": 48.06948609,
+       "mean": 319.9670814
+      },
+      "ttft_p50_s": {
+       "ci95": 49.64176258,
+       "mean": 317.4801113
+      },
+      "ttft_p99_s": {
+       "ci95": 98.52433063,
+       "mean": 653.9880824
+      }
+     },
+     "reserved": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 1577.159348,
+       "mean": 8177.75
+      },
+      "kv_occupancy": {
+       "ci95": 0.006471636651,
+       "mean": 0.9514677385
+      },
+      "kv_utilization": {
+       "ci95": 0.02051056748,
+       "mean": 0.587675007
+      },
+      "latency_mean_s": {
+       "ci95": 67.65427406,
+       "mean": 440.6431564
+      },
+      "mean_batch": {
+       "ci95": 1.124321029,
+       "mean": 25.07403589
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 0.4963110477,
+       "mean": 4.147882164
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.1956061089,
+       "mean": 1.165762751
+      },
+      "throughput_tok_s": {
+       "ci95": 27.46690082,
+       "mean": 228.643716
+      },
+      "tpot_mean_s": {
+       "ci95": 0.009802150762,
+       "mean": 0.1092138433
+      },
+      "tpot_p99_s": {
+       "ci95": 0.01820623615,
+       "mean": 0.1431701927
+      },
+      "ttft_mean_s": {
+       "ci95": 64.46731308,
+       "mean": 419.0065863
+      },
+      "ttft_p50_s": {
+       "ci95": 65.976888,
+       "mean": 418.3676037
+      },
+      "ttft_p99_s": {
+       "ci95": 128.0430239,
+       "mean": 844.3470696
+      }
+     },
+     "static": {
+      "device_busy": {
+       "ci95": 0.0,
+       "mean": 1.0
+      },
+      "iterations": {
+       "ci95": 3994.030345,
+       "mean": 35073.125
+      },
+      "kv_occupancy": {
+       "ci95": 0.009829567954,
+       "mean": 0.9169289786
+      },
+      "kv_utilization": {
+       "ci95": 0.02030800259,
+       "mean": 0.1738565628
+      },
+      "latency_mean_s": {
+       "ci95": 207.2414158,
+       "mean": 1916.396865
+      },
+      "mean_batch": {
+       "ci95": 1.106624097,
+       "mean": 7.309200842
+      },
+      "normalized_latency_s_tok": {
+       "ci95": 3.704537843,
+       "mean": 18.8038315
+      },
+      "preemptions": {
+       "ci95": 0.0,
+       "mean": 0.0
+      },
+      "throughput_req_s": {
+       "ci95": 0.03149342477,
+       "mean": 0.2581106784
+      },
+      "throughput_tok_s": {
+       "ci95": 12.10633081,
+       "mean": 52.3179054
+      },
+      "tpot_mean_s": {
+       "ci95": 0.0006776201875,
+       "mean": 0.08865226547
+      },
+      "tpot_p99_s": {
+       "ci95": 0.0003562405842,
+       "mean": 0.0927285801
+      },
+      "ttft_mean_s": {
+       "ci95": 206.8258605,
+       "mean": 1898.466332
+      },
+      "ttft_p50_s": {
+       "ci95": 195.1334346,
+       "mean": 1855.196379
+      },
+      "ttft_p99_s": {
+       "ci95": 433.4730451,
+       "mean": 3877.307334
+      }
+     }
+    }
+   }
+  }
+ }
+}
