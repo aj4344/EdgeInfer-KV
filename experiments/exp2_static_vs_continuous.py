@@ -217,14 +217,20 @@ def plot_load(results: dict[str, Any], directory: Path) -> None:
 
 
 def plot_offline(results: dict[str, Any], directory: Path) -> None:
-    figure, axes = subplots(2, 7.0, 2.5)
+    figure, axes = subplots(2, 7.6, 2.5)
     panels = [(p, w) for p in PLATFORMS for w in WORKLOADS]
     names = [f"{PLATFORMS[p].hardware.name}\n{WORKLOAD_LABELS[w]}" for p, w in panels]
     metrics = (
-        ("throughput_tok_s", 1, "Output tokens per modeled second", "(a) Offline throughput"),
-        ("kv_utilization", 100, "Claimed KV slots in use (%)", "(b) KV memory utilization"),
+        (
+            "throughput_tok_s",
+            1,
+            "Output tokens per modeled second",
+            "(a) Offline throughput",
+            ".3g",
+        ),
+        ("kv_utilization", 100, "Claimed KV slots in use (%)", "(b) KV memory utilization", ".1f"),
     )
-    for ax, (metric, factor, label, title) in zip(axes, metrics, strict=True):
+    for ax, (metric, factor, label, title, spec) in zip(axes, metrics, strict=True):
         for k, policy in enumerate(POLICIES):
             stats = [results["sweep"][p][w]["offline"][policy][metric] for p, w in panels]
             means = [factor * s["mean"] for s in stats]
@@ -237,7 +243,7 @@ def plot_offline(results: dict[str, Any], directory: Path) -> None:
                 color=STYLES[policy][0],
                 label=LABELS[policy],
             )
-            ax.bar_label(bars, fmt=lambda value: f"{value:.3g}", fontsize=6.5, padding=1)
+            ax.bar_label(bars, [f"{m:{spec}}" for m in means], fontsize=5.8, padding=1)
         ax.set_xticks(range(len(panels)), names)
         ax.grid(axis="x", visible=False)
         ax.set_ylabel(label)
@@ -264,9 +270,9 @@ def run(results_dir: Path = RESULTS_DIR, figures_dir: Path = FIGURES_DIR) -> Non
         **main_grid(),
         "sensitivity": sensitivity(),
     }
-    save_json("exp2", results, results_dir)
-    plot_load(results, figures_dir)
-    plot_offline(results, figures_dir)
+    saved = save_json("exp2", results, results_dir)
+    plot_load(saved, figures_dir)
+    plot_offline(saved, figures_dir)
 
 
 if __name__ == "__main__":

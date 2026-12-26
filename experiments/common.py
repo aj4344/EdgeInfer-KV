@@ -130,10 +130,13 @@ def _rounded(value: Any) -> Any:
     return value
 
 
-def save_json(name: str, payload: dict[str, Any], directory: Path) -> None:
+def save_json(name: str, payload: dict[str, Any], directory: Path) -> dict[str, Any]:
+    """Write results and return them as persisted. Figures are drawn from the returned copy."""
     directory.mkdir(parents=True, exist_ok=True)
     text = json.dumps(_rounded(payload), indent=1, sort_keys=True, allow_nan=False)
     (directory / f"{name}.json").write_text(text + "\n", encoding="utf-8")
+    persisted: dict[str, Any] = json.loads(text)
+    return persisted
 
 
 def load_results(directory: Path = RESULTS_DIR) -> dict[str, Any]:

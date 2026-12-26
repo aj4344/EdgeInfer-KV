@@ -212,8 +212,8 @@ def run(results_dir: Path = RESULTS_DIR, figures_dir: Path = FIGURES_DIR) -> Non
         "latency": latency,
         "littles_law": {"max_rel_error": error},
     }
-    save_json("exp3", results, results_dir)
-    plot(results, figures_dir)
+    saved = save_json("exp3", results, results_dir)
+    plot(saved, figures_dir)
 
 
 if __name__ == "__main__":
